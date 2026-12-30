@@ -12,6 +12,10 @@ The command is read-only. It resolves the current policy at runtime. Check [stud
 
 If Python is unavailable, read the local Project.json, the [rule catalogue](Rules.md) and the relevant guides. On an invalid configuration, missing import or incompatible major version, report the mismatch. Preserve the current revision and avoid affected operations until resolved.
 
+## Before implementation
+
+Follow the required [testing standard](Core/Testing.md). Run a failing test before adding deterministic behaviour, reproduce a bug before fixing it and establish a passing baseline before a refactor. Keep evidence in the task. Get the user's approval before changing a test or what it accepts. The user approves creative work and the complete experience.
+
 ## Project workflows
 
 Run `rules` to see which workflows and guides apply. Follow the printed paths for this edition. A review alone does not grant permission to edit the project or create a build.

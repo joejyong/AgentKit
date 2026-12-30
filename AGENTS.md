@@ -1,5 +1,7 @@
 # Working on Agent Kit
 
+Follow [Red-Green-Refactor](Shared/Core/Testing.md) for deterministic changes to the Kit itself. Reproduce bugs first and keep a passing baseline for behaviour-preserving refactors. Never weaken tests. Get user approval before changing a test or its criteria.
+
 Read the [branch map](README.md#where-to-work). Run `git status --short --branch` and confirm the remote and requested scope before editing. Keep the current developer's unrelated work intact.
 
 - For a normal Unreal 5.9 assignment, use `ue/5.9`. For 5.7 use `ue/5.7`. Keep 5.7 free of MCP requirements, ports and tool discovery.

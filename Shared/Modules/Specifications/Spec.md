@@ -6,7 +6,7 @@ Name the owner, users affected, accepted baseline, exclusions, outstanding decis
 
 ## Requirements
 
-For each behaviour give the trigger, outcome, failure case, governing decision and repeatable acceptance check.
+For each behaviour give the trigger, observable outcome, failure case, governing decision and repeatable acceptance check. Agree on the expectation before implementation. Name who will review creative or end-to-end results.
 
 ## Delivery
 

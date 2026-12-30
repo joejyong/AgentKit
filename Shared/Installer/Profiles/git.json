@@ -7,6 +7,7 @@
   "startup": "manual",
   "beforeSubmit": "manual",
   "rules": {
+    "testFirst": "required",
     "decisions": "required",
     "handoff": "required",
     "search": "recommended",

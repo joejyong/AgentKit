@@ -30,6 +30,10 @@ From the destination, run `python -B "Agent Kit/Shared/kit.py" rules` and `pytho
 
 ## Verify a change
 
+Follow [the testing standard](Shared/Core/Testing.md) from the start. For deterministic behaviour, show a focused failure before implementation and a pass with the same test afterwards. Reproduce defects before fixing them. For a refactor, establish a passing baseline first. Keep test corrections subject to user approval.
+
+Run focused checks during development. Use these repository checks for promotion or release, including validation of the generated package.
+
 ```powershell
 python -B check_branch.py
 python -B -m unittest discover -v

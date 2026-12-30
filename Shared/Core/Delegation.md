@@ -14,6 +14,8 @@ Check the current request, the [decision covering this case](Decisions.md), any 
 
 For example, a balance brief can cover a shorter collection time. Making an earned item free changes the progression rule. Check who owns that rule.
 
+Agents can own focused tests, defect reproduction, fixes and behaviour-preserving refactors within scope. A change to a test or its acceptance criteria needs [the user's approval](Testing.md#protect-the-test). Passing checks cannot settle visual decisions or approve the full user experience.
+
 ## Involve the right person
 
 If you work directly with the requester, take an unresolved choice straight to them. In a team, use the person already authorised to decide. Pick one contact to return the answer. Passing on a message does not grant approval.
