@@ -14,7 +14,15 @@ One optional layout puts the brief and handoff in `Agent Kit/Documentation/Tasks
 | Navigation | Describe starting conditions, actions, visible changes, branching, returns, interrupted input and reset for the next user. Link the paths below. |
 | Decisions | Record what the developer approved, the date and source. Mark each open creative choice with its effect and decision owner. |
 
-Show the proposed experience in plain language. Ask the developer for a decision on unresolved creative choices before relying on them. Respect their approved revisions and preserve older decisions. A briefing alone gives no build authority.
+Show the proposed experience in plain language. Ask only about material gaps. Preserve older decisions and record what changed. A briefing alone gives no build authority. A separately authorised build can use this brief without repeating the interview.
+
+### Visual direction
+
+When appearance matters, link the approved frames and revision or use the developer's words. Figma is optional. Cover composition and safe areas, camera framing and motion, lighting and exposure, background treatment, reader or panel focus, text contrast and control states where relevant. Keep technical values provisional unless approved.
+
+Give a visible pass condition for each representative state. For example, on entry the subject fits inside the safe area as the camera settles. In the main view, controls stay clear of the subject and the selected option is distinct. In detail, the background softens while panel text stays sharp and readable. Link these outcomes to the corresponding checkpoints.
+
+### Structure and navigation
 
 For a colour preview, the structure might be this small.
 
@@ -115,12 +123,12 @@ As a quick negative check, disable `select` in a copy of the plan. The checker s
 
 ## Handoff
 
-Use these lines in the existing task. Omit unused details.
+Use these lines in the [existing task](../../Core/Work.md#phase-boundaries). Omit unused details.
 
 | Handoff | Fill in or link |
 | --- | --- |
-| Target | Brief and plan revisions, candidate, parent, build location, device and approved scope |
-| Replay | Working directory and verified project command or manual steps, setup, reset, time limit, input method and first smoke case |
+| Target | Approved brief and plan revisions, parent, package path and hash, matching source, device, resolution and scope |
+| Replay | Working directory, verified command or steps to reach each changed state, setup, reset, time limit, input method and first smoke case |
 | Evidence | Self-check or independent review, path and checkpoint IDs, expected and observed outcomes, links, elapsed time and gaps |
 | Revision | Proposed change, what must survive, developer's decision or open question, owner and smallest useful retest |
 

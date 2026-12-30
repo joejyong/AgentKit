@@ -5,7 +5,7 @@ description: Start Project, Update Project or Refactor Project for Unreal. Turn 
 
 # Unreal Dev
 
-Pick up the developer’s conversation. Infer one of the three starting points below from the request and the actual workspace. No menu, mode announcements or special phrasing are required. Explain a choice to someone who wants guidance. Accept concise direction from someone who has already decided.
+Choose the starting point from the request and the actual workspace. Follow the [current task](../../Core/Work.md#phase-boundaries) in this conversation or a new one. Respect the [requested team size](../../Core/Delegation.md#team-size-and-ownership).
 
 ## Recover the work
 
@@ -21,22 +21,24 @@ Before implementation, follow [Red-Green-Refactor](../../Core/Testing.md) and [U
 
 ## Start Project
 
-For a new project or application, read [the intake and setup guide](references/start.md). Recover the call, approved design, copy and assets before asking questions. For an existing workspace, reuse project-level decisions. For a functional wireframe, propose a prototype that answers a specific question and clearly identifies provisional content. Use the [brief and paths](../../Modules/Unreal/Paths.md) to separate the structure from navigation. Confirm open creative choices with the developer. For a full candidate, enumerate the complete inventory, the golden path through the intended experience and focused checks for individual behaviours.
+For a new project or application, read [the intake and setup guide](references/start.md). Use the [brief and paths](../../Modules/Unreal/Paths.md) to separate structure from navigation and describe visible outcomes. Reuse approved design, copy, assets and project decisions. A separately authorised first build starts from those records. Ask only about material gaps.
+
+For a functional wireframe, propose a prototype that answers a specific question and identify provisional content. For a full candidate, enumerate the complete inventory, the golden path through the intended experience and focused checks for individual behaviours.
 
 ## Update Project
 
-Resume from the named parent, last approved decisions and outstanding work. Compare the latest feedback, captures and design revisions with the running experience. Group repeated observations. Identify what changes, what must survive and what has already been fixed. Describe each visible change and one nearby behaviour to retest.
+Recover the exact parent package and matching source, approved feedback and outstanding work. Check the identities before editing. Use the [project records](../../Core/Context.md). Do not search unrelated projects, private review material or historical chats. If the parent conflicts or authority is unclear, ask the owner before proceeding with that change.
 
-Walk through the proposed revision with the developer. Record what they accepted, deferred or rejected. Update the same brief, affected paths and task. For an authorised change, preserve the parent, implement the scoped update and give the new candidate its own identity. Retest the focused case and relevant parts of the full experience. Keep the original assessment intact.
+Reproduce defects on that baseline. Compare the running experience with the approved design and feedback. Group repeated observations and distinguish accepted, deferred and rejected changes. Preserve the parent, original assessment and agreed behaviour. Update the same brief, affected paths and task. For authorised changes, retest the focused case and nearby behaviour. Give each candidate its own identity and apply the [milestone checks](../../Modules/Unreal/Testing.md#milestones-and-packages-for-qa).
 
 ## Refactor Project
 
 Use [the baseline and migration guide](references/refactor.md) for legacy projects without records, adopting an optional framework or Agent Kit, engine or plugin upgrades and moving an existing feature to a standard owner. Establish real behaviour and a recovery point before changing it. An assessment alone leaves the project unchanged.
 
-## Keep one conversation
+## Keep the project record current
 
 - Lead with the consequence for the developer or visitor. Ask the most important unanswered question and recommend the best fit. Avoid asking for facts already available. For an architectural departure, follow [the decision process](../../Core/Decisions.md), retain the developer’s own concrete reason and hold only the unresolved choice.
 - Keep one application document for the current experience, a task for the change and evidence, and indexed decisions for durable choices. Keep earlier decisions dated. Record approved scope, meaningful assumptions and tests at the point they become useful. Never make the developer transcribe the conversation or write routine documentation.
 - Trace stable destinations, state lifetime, readiness, cancellation, late callbacks, input and teardown. Check [interaction and recovery](references/interaction.md) for user-facing changes. Apply adopted project defaults first. Use focused tests and the Kit’s scoped lint where enabled. Check assets and Blueprint behaviour in Unreal.
 - For a requested delivery, verify disk space and [test outputs](../../Core/TestFiles.md). Freeze the first extraction, archive, hashes and matching source before review or repairs. Check actual packed and loose contents, then launch that extraction without editor dependencies. Keep generated credentials, private settings, unrelated tools and raw stages out of the handoff.
-- Use the [short handoff](../../Modules/Unreal/Paths.md#handoff) with working paths, evidence, limits and the next decision. Update the owning task and checkpoint at a material handoff. For independent [Build Review or Project Review](../unreal-qa/SKILL.md), pass the exact target, brief revision, known risks and acceptance tests. Separate the author’s self-checks from the reviewer’s results.
+- Return the working deliverable under the [presentation rule](../../Core/Testing.md#visual-verification-and-presentation). Update the existing task and checkpoint with the [short handoff](../../Modules/Unreal/Paths.md#handoff). Give [independent QA](../unreal-qa/SKILL.md) the exact target, brief revision, acceptance tests, steps to reach the changed states and known limits. Keep self-checks separate from independent results.

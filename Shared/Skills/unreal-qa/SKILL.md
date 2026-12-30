@@ -1,6 +1,6 @@
 ---
 name: unreal-qa
-description: Build Review and Project Review for Unreal. Lead comprehensive QA with specialist agents, compare releases, investigate defects or audit an existing project against its brief, installed frameworks and active Agent Kit standards.
+description: Build Review and Project Review for Unreal. Verify a candidate, compare releases, investigate defects or audit a project against its brief, installed frameworks and active Agent Kit standards.
 ---
 
 # Unreal QA
@@ -24,7 +24,7 @@ For any Unreal MCP addition, change, rename, removal or schema change, check the
 
 Use the [brief and paths](../../Modules/Unreal/Paths.md) to choose observable checkpoints. A golden path covers the full intended experience. Focused paths isolate individual questions. Smoke test the verified project runner or manual procedure before the full run. Keep evidence compact and request traces only for a defined investigation.
 
-For a comprehensive review, use specialist sub-agents where delegation is authorised and available. Follow [the team plan](references/team.md). Give each reviewer one question, the minimum evidence, its own output folder and explicit limits. The lead controls editor and live input, owns the combined result and verifies material findings. Reviewers may inspect evidence in parallel. Isolate timing runs. If delegation is unavailable, run the applicable disciplines sequentially and state that limitation. A builder checking its own work is a self-check even when it uses this skill.
+Respect the [requested team size](../../Core/Delegation.md#team-size-and-ownership). Use the [review disciplines](references/team.md) for solo checks or an authorised team. The lead controls the editor and live input, isolates timing runs and verifies material findings. A builder using this skill still reports a self-check.
 
 Keep the candidate and user workspace intact. Destructive testing means negative cases against disposable, verified copies with a recovery path. Never damage originals, alter live services or devices, or weaken controls for a test. Report a missing permission or safe environment as a gap. Continue unaffected checks.
 
@@ -34,4 +34,4 @@ Lead with the observable outcome, the most important failure and its impact. Tie
 
 For each finding give the target, exact reproduction, expected result and source, observation, severity, evidence, confidence, proposed owner, protected behaviours and retest. Consolidate duplicates. Reconcile reviewer disagreements against direct evidence or mark them unresolved. Preserve the first failure, test corrections and repeat results.
 
-Give the developer a short walkthrough or source map appropriate to the review, plus the detailed record. Let them talk through it in their own words. Keep accepted, deferred and rejected items distinct. Use the [short handoff](../../Modules/Unreal/Paths.md#handoff) to pass the developer's approved changes to [Unreal Dev](../unreal-dev/SKILL.md) with the original baseline. Retain the report before any separately requested fix. Update the project task and checkpoint within scope. Never infer design acceptance, publication, installation or client release authority.
+Give the developer the replay steps or source map, the detailed record and any agreed [review media](../../Core/Testing.md#visual-verification-and-presentation). Keep accepted, deferred and rejected items distinct. Use the [short handoff](../../Modules/Unreal/Paths.md#handoff) to pass the developer's approved changes to [Unreal Dev](../unreal-dev/SKILL.md) with the original baseline. Retain the report before any separately requested fix. Update the project task and checkpoint within scope. Never infer design acceptance, publication, installation or client release authority.

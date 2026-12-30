@@ -1,6 +1,6 @@
 # Organise a comprehensive review
 
-Use the disciplines that can produce distinct evidence. Combine roles when capacity is limited. For example, with three available workers assign behaviour and failure testing, UI and UX, and performance and technical checks. The lead owns baseline identity, live operation and consolidation. No permanent roster is required.
+Choose the disciplines that can produce distinct evidence. A solo reviewer can cover several disciplines directly. For [authorised delegation](../../../Core/Delegation.md#team-size-and-ownership), assign independent questions and separate output folders. The lead owns baseline identity, live operation and the combined report.
 
 | Specialist | Build Review | Project Review |
 | --- | --- | --- |
