@@ -26,7 +26,8 @@ RULES = {
         "Before implementation",
         "Red-Green-Refactor. Write a focused test and confirm it fails for the intended reason. Reproduce bugs before fixing. "
         "Start refactors from a passing baseline. Never weaken tests. Get user approval before "
-        "changing a test or its criteria. Record the results. Users approve visuals and the full experience.",
+        "changing a test or its criteria. Inspect visible changes and record results. Create presentation media "
+        "only on request or by agreement. Users approve visuals and the full experience.",
         "Core/Testing.md",
     ),
     "decisions": (
@@ -35,8 +36,8 @@ RULES = {
         "Core/Decisions.md",
     ),
     "handoff": (
-        "When planning test output and at a material pause or completion",
-        "Record verified state, evidence, open approvals and next action in one current row. For test builds with no retention decision, offer one cleanup choice with measured sizes and a baseline option.",
+        "When planning test output and at a phase boundary, material pause or completion",
+        "Update the existing task and link one current row to its verified state, evidence, open approvals and next authorised action. For test builds with no retention decision, offer one cleanup choice with measured sizes and a baseline option.",
         "Core/Work.md",
     ),
     "search": (
