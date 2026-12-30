@@ -41,6 +41,26 @@ class BranchChecks(unittest.TestCase):
             if name.endswith(".py"):
                 ast.parse((build.ROOT / name).read_text(encoding="utf-8-sig"), feature_version=(3, 10))
 
+    def test_built_manifest_round_trips_and_rejects_a_mismatch(self):
+        with tempfile.TemporaryDirectory(prefix="Kit packages ") as folder:
+            dest = Path(folder)
+            cli = [sys.executable, "-I", "-B", build.ROOT / "build.py", "--output", dest]
+            subprocess.run(cli, check=True, capture_output=True)
+            path = dest / "agent-kit.json"
+            record = json.loads(path.read_bytes())
+            for row in (record, record["windows"]):
+                actual = (dest / row["asset"]).read_bytes()
+                self.assertEqual(build.digest(actual), row["sha256"])
+                self.assertEqual(len(actual), row["bytes"])
+            subprocess.run(cli + ["--verify", path], check=True, capture_output=True)
+            before = path.read_bytes()
+            record["sha256"] = "0" * 64
+            wrong = dest / "different.json"
+            wrong.write_text(json.dumps(record), encoding="utf-8")
+            result = subprocess.run(cli + ["--verify", wrong], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, path.read_bytes())
+
     def test_protect_existing_project_on_wrong_edition(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp).resolve()

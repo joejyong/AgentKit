@@ -103,7 +103,7 @@ def main():
             raise ValueError("Keep built files under dist or outside the checkout.")
         output.mkdir(parents=True, exist_ok=True)
         for name, raw in ((manifest["asset"], data), (windows_name, windows_data),
-                          (MANIFEST, (json.dumps(manifest, indent=2) + "\\n").encode())):
+                          (MANIFEST, (json.dumps(manifest, indent=2) + "\n").encode())):
             with tempfile.TemporaryDirectory(dir=output) as temp:
                 file = Path(temp) / name
                 file.write_bytes(raw)
