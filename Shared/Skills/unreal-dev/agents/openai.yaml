@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal Dev"
+  short_description: "Start Project, Update Project or Refactor Project"
+  default_prompt: "Use $unreal-dev to pick up my Unreal project from these notes and identify the next useful step."
