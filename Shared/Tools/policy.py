@@ -27,7 +27,8 @@ RULES = {
         "Red-Green-Refactor. Write a focused test and confirm it fails for the intended reason. Reproduce bugs before fixing. "
         "Start refactors from a passing baseline. Never weaken tests. Get user approval before "
         "changing a test or its criteria. Inspect visible changes and record results. Create presentation media "
-        "only on request or by agreement. Users approve visuals and the full experience.",
+        "only on request or by agreement. Users approve visuals and the full experience. "
+        "Prefer deterministic replay and offscreen tests. Default to Present. Use Away only for one explicit run.",
         "Core/Testing.md",
     ),
     "decisions": (
