@@ -6,7 +6,7 @@ from pathlib import Path
 
 from notes import ID, sections
 
-COMMANDS = ('skills', 'paths', 'standards', 'lint', 'unreal', 'capabilities')
+COMMANDS = ('skills', 'paths', 'standards', 'lint', 'unreal', 'capabilities', 'publish')
 SETTINGS = {"unrealProject", "detectUnreal", "pausedUnreal"}
 RULES = {
     "unreal": (
@@ -80,6 +80,8 @@ def instructions(c, level):
                        "Skills/unreal-qa/SKILL.md for review. Read Modules/Unreal/README.md for setup. Verify the actual editor and runtime separately.")
         actions.append("- Use focused Unreal checks during development. Run full automation and validate "
                        "the package at milestones and for QA releases. (Modules/Unreal/Testing.md)")
+        actions.append("- Win64 packaging or packaged QA only: use Publish/Windows, keep comparisons in "
+                       "Publish/Compare/Windows and preflight listeners. (Modules/Unreal/Publish.md)")
     return actions
 
 
@@ -88,7 +90,9 @@ def verify(shared, c):
         for path in ("Modules/Unreal/Capabilities.md", "Modules/Unreal/capabilities.py",
                      "Modules/Unreal/Paths.md", "Modules/Unreal/paths.py", "Modules/Unreal/bootstrap.py",
                      "Modules/Unreal/engine_discovery.py",
-                     "Modules/Unreal/Testing.md",
+                     "Modules/Unreal/Testing.md", "Modules/Unreal/Publish.md",
+                     "Modules/Unreal/publish.py", "Modules/Unreal/package_profile.py",
+                     "Modules/Unreal/publish_guard.py",
                      "Skills/unreal-dev/SKILL.md", "Skills/unreal-qa/SKILL.md"):
             if not (shared / path).is_file():
                 raise ValueError(f"Missing {path}. Update from the full distribution.")
@@ -237,8 +241,11 @@ def dispatch(shared, cmd, args):
         from paths import run
 
         return run(root, args)
-    if cmd == "capabilities":
-        from capabilities import run
+    if cmd in ("capabilities", "publish"):
+        if cmd == "publish":
+            from publish import run
+        else:
+            from capabilities import run
         from selection import matched_project
 
         if not (project := matched_project(root, c)):

@@ -2,6 +2,8 @@
 
 Use `ue/5.9` for daily Unreal 5.9 development. This branch includes the [editor setup command](Shared/Modules/Unreal/Bootstrap.md), [Capabilities Index](Shared/Modules/Unreal/Capabilities.md) and editor and runtime MCP guidance.
 
+For Win64 packages, see the [project feature preset, stable Publish paths and QA preflight](Shared/Modules/Unreal/Publish.md). Run `kit.py publish` from the installed Unreal Kit.
+
 ## Set up a project
 
 Run one preview from this checkout. Use the first command for a new blank C++ project in an empty folder. Use the second for an existing 5.9 project that needs editor setup.

@@ -20,6 +20,8 @@ Keep the [brief, paths and handoff](Paths.md) with the project. Choose the small
 
 ## Builds and test copies
 
+For [Win64 packaging and QA](Publish.md), use a fresh stage and promote the complete package to `Publish/Windows`. Select a verified baseline in `Publish/Compare/Windows` only for simultaneous tests. Check listeners before and during launch. Keep Insights enabled. Missing inbound approval blocks only checks that require that access.
+
 Check free space before copying a project, cooking, staging or packaging. Use a run-specific destination and [account for the output](../../Core/TestFiles.md). Include copies in `Saved/Automation`, `Saved/Tests`, staged builds and external build folders. A copy with a `.uproject` can have its own `Intermediate`, `Binaries` and `Saved` folders. Count the copy once.
 
 Distinguish a packaged build from an editor test copy and generated caches. Check launch scripts, open editors, test processes and linked evidence before offering cleanup. Keep the files needed to launch a retained baseline. Preserve saves, autosaves, shared caches, crash reports, logs and review captures unless separately authorised. Never treat an entire `Saved` folder as disposable.

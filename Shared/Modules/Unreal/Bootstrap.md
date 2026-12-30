@@ -2,6 +2,8 @@
 
 Use the full distribution or an installed Kit that includes the Unreal module. Setup reads the installed engine and writes only on `--apply`. It never starts a build, launches an editor, changes Codex trust or edits a global config. Close the target editor first. Review existing work and keep a backup before updating a project.
 
+For a new real-time game or an offline exhibit, review the [optional Win64 package settings](Publish.md) after setup and before the first cook.
+
 ## Preview and apply
 
 Choose an existing folder. For a blank C++ project, supply a module name starting with a letter and containing up to 20 letters, digits or underscores. Use a name distinct from engine modules and language keywords. The folder can already contain the Kit, its launcher and archive, project instructions, local agent settings and source control metadata.

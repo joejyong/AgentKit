@@ -324,6 +324,11 @@ def project_settings(raw, path, names):
     if not raw:
         return encode({**data, "Plugins": additions})
 
+    return append_plugins(raw, path, data, additions)
+
+
+def append_plugins(raw, path, data, additions):
+    entries = data.get("Plugins", [])
     # Insert at the end of the top-level array. Keep unrelated descriptor bytes intact.
     text = raw.decode("utf-8-sig")
     nl = "\r\n" if "\r\n" in text else "\n"
