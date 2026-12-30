@@ -30,6 +30,26 @@ def snapshot(root):
     return {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
 
 
+def verify_edited_dev_files(current, previous, base):
+    for name in ("SKILL.md", "agents/openai.yaml"):
+        root = base / ("Custom-" + Path(name).stem)
+        root.mkdir()
+        run(previous, "install", root, "--profile", "unreal-perforce", "--entry", "--apply")
+        run(root / "Agent Kit/Shared/kit.py", "skills", "--apply")
+        rel = Path(".agents/skills/unreal-dev") / name
+        path = root / rel
+        path.write_bytes(path.read_bytes() + b"\n# Site-owned instructions\n")
+        before = snapshot(root)
+        run(current, "setup", root, "--entry", "--skills", "--apply", code=2)
+        check(snapshot(root) == before, f"Explicit selector conflict changed files: {rel}")
+        run(current, "setup", root, "--entry", "--apply")
+        after = snapshot(root)
+        for item, data in before.items():
+            if item.parts[0] == ".agents":
+                check(after.get(item) == data, f"Implicit upgrade overwrote local skill: {item}")
+    print("PASS edited developer selector and metadata preserved across 1.4.0 upgrades")
+
+
 def verify(current, previous, root, profile):
     root.mkdir()
     (root / "AGENTS.md").write_bytes(b"# Local instructions\r\nKeep earlier work.\r\n")
@@ -60,9 +80,18 @@ def verify(current, previous, root, profile):
     check("Preview only. 0 file(s)" in run(current, *opts), "Unexpected second preview.")
     run(current, *opts, "--apply")
     check(snapshot(root) == after, "Rerun changed the workspace.")
+    generated = {}
+    if profile == "unreal-perforce":
+        fresh = root.parent / "Clean"
+        fresh.mkdir()
+        run(current, "setup", fresh, "--profile", profile, "--entry", "--skills", "--apply")
+        for name in ("unreal-dev/SKILL.md", "unreal-dev/agents/openai.yaml", "unreal-qa/SKILL.md"):
+            rel = Path(".agents/skills") / name
+            check(rel in before, f"Missing original generated selector: {rel}")
+            generated[rel] = (fresh / rel).read_bytes()
+            check(after.get(rel) == generated[rel], f"Selector differs from a clean install: {rel}")
     for rel, data in before.items():
-        if ("Shared" in rel.parts or rel.name == "Installed.json"
-                or rel.as_posix() == ".agents/skills/unreal-qa/SKILL.md"):
+        if "Shared" in rel.parts or rel.name == "Installed.json" or rel in generated:
             continue
         check(after.get(rel) == data, f"Changed user data: {rel}")
     if profile == "unreal-perforce":
@@ -91,6 +120,7 @@ def main():
         path = "Agent Kit/Shared/kit.py"
         for profile in ("minimal", "git", "unreal-perforce"):
             verify(base / "Candidate" / path, base / "Prior" / path, base / profile, profile)
+        verify_edited_dev_files(base / "Candidate" / path, base / "Prior" / path, base)
     check(not base.exists(), "Temporary project cleanup failed.")
 
 
