@@ -22,6 +22,13 @@ else:
 
 LEVELS = ("required", "recommended", "off")
 RULES = {
+    "testFirst": (
+        "Before implementation",
+        "Red-Green-Refactor. Write a focused test and confirm it fails for the intended reason. Reproduce bugs before fixing. "
+        "Start refactors from a passing baseline. Never weaken tests. Get user approval before "
+        "changing a test or its criteria. Record the results. Users approve visuals and the full experience.",
+        "Core/Testing.md",
+    ),
     "decisions": (
         "System questions, design and changes",
         "Use the topic index and scoped ADR. Index lasting decisions and unresolved questions.",
@@ -129,6 +136,8 @@ def validate(c):
         raise ValueError("Use an empty prefix or two to eight uppercase letters.")
     if not isinstance(c["rules"], dict):
         raise TypeError("rules must be an object keyed by rule name.")
+    # Preserve earlier project files and apply the shared testing standard on upgrade.
+    c["rules"].setdefault("testFirst", "required")
     if support:
         support.validate_settings(c, plain, LEVELS)
     if set(c["rules"]) != set(RULES):

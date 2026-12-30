@@ -14,6 +14,12 @@ Use the distribution that matches the project. `python -B Shared/kit.py setup "D
 
 The Kit keeps project settings, decisions and extensions on a rerun. Switching between different editions in place is blocked. Use `setup --help` from the matching source for its additional options. The active rules point to the installed guides. Do not request absent integrations.
 
+## Test-driven development
+
+All profiles require [Red-Green-Refactor](Core/Testing.md) for deterministic changes. Agent Kit applies `testFirst` on upgrades even when the existing settings file predates this key. The rule takes effect when this Kit is installed. The user must approve any change to a test or its acceptance criteria. The user also makes the final decision on artistic work and the complete experience.
+
+Use [the task evidence section](Core/Templates/Task.md#evidence) for the initial failure or baseline and rerun. The Kit checks that the rule and its guide are present. A passing `check` cannot establish test order, validate the human decision or replace the project's own tests.
+
 ## Test builds and disk space
 
 When agents create test builds, they [track the files from this run](Core/TestFiles.md) and offer a measured cleanup choice. You can keep a particular baseline or defer the decision. This guidance does not install a background cleaner or grant deletion rights.
@@ -59,7 +65,7 @@ Add the [entry snippet](Installer/Entry.md) to the root AGENTS.md manually. To d
 
 Choose [minimal](Installer/Profiles/minimal.json), [git](Installer/Profiles/git.json) or [perforce](Installer/Profiles/perforce.json). Alternatively supply a reviewed JSON copy using `--config` instead of a preset. See [the rule catalogue](Rules.md). The Perforce profile asks before an editing-session sync and leaves pre-submit updates manual. These defaults are conservative. Change them only within the project owner's authority.
 
-The studio can require existing rule keys centrally in [Studio.json](Studio.json). Resolve conflicts explicitly. Leave the list empty until the owners agree the common requirements. A project may strengthen a default or turn an optional module off. New constraints need a deliberate rollout.
+The studio can require existing rule keys centrally in [Studio.json](Studio.json). Resolve conflicts explicitly. The supplied list requires `testFirst`. A project may strengthen a default or turn an optional module off. New constraints need a deliberate rollout.
 
 Keep custom triggers under `localRules`. For example, a project can add the following object and explain the test in Extensions.
 

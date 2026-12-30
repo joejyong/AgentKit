@@ -12,7 +12,13 @@ Dated changes of scope, reviewers and links to the governing entries.
 
 ## Evidence
 
-Keep dated inputs, environment, checks, failures, expected and actual results. Separate human approval.
+Use the [testing guide](../Testing.md#record-enough-to-review). Omit irrelevant fields. Keep the detailed trace outside the brief.
+
+- Requirement and source, trigger, expected outcome, test or command, revision and environment.
+- Original failure and reason, or passing baseline for a refactor. For a defect include the reproduction steps.
+- Unchanged rerun and result after any refactor. Note coverage, limitations and evidence links.
+- Proposed test correction, original result, impact and user approval with name, date and scope before changing it.
+- Where relevant, full suite and package identity, independent review and the user's visual or end-to-end decision. Leave acceptance pending until confirmed.
 
 ## Closure
 

@@ -248,6 +248,10 @@ def check(kit, c, args):
             len(paths),
             "files. Confirm actual scope, authority, refresh, manual reviews and evidence.",
         )
+        print(
+            "Test evidence needs review. Inspect the initial failure or baseline, rerun and any user "
+            "approval for test changes. This check does not verify test order or grant acceptance."
+        )
     for level, msg in sorted(issues):
         print("ERROR" if level == "required" else "WARN", msg)
     print(f"Checked {len(pages)} pages, {len(entries)} decisions and {len(declared)} open entries.")
