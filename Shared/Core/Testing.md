@@ -34,6 +34,21 @@ Use focused checks during development. Follow real dependencies and expand when 
 
 For the complete experience, have an independent reviewer exercise the intended paths and recovery on the actual candidate. Record missing coverage. Only the user can approve the creative result and end-to-end experience. Leave approval pending until they do.
 
+## Desktop access
+
+Use deterministic replay wherever supported. Run unattended tests offscreen by default, including overnight. Prefer a bounded command that waits for readiness, replays inputs, checks actual outcomes, releases input and exits. Keep detailed traces local. Check the recorded outcome before reporting a pass.
+
+| Mode | Desktop use during testing |
+| --- | --- |
+| Present (default) | Assume someone is working, including over a remote session. Do not take focus, move the system pointer, acquire input or use the clipboard. Use offscreen or isolated checks. Leave a specific foreground check for the owner unless separately arranged. |
+| Away | The user can explicitly say “Away for this run” once. For that assignment only, use a visible test when required and within the authorised scope. Keep offscreen checks first. Stop automated interaction and release control immediately on human input or the owner's return. Resume Present. |
+
+Away lasts for one run. It ends on completion, interruption, user return or handoff to a new assignment. Never infer it from silence, time of day or a remote connection. Do not save it as a project default. One owner controls the desktop. Other workers stay offscreen. No mode changes permissions for files, accounts, devices, security settings, publication or cleanup.
+
+If a check cannot run without taking the desktop, or cannot reliably yield to the user, defer that check, record what remains and continue independent work. Do not repeatedly prompt or leave an unattended run waiting for an answer. A required check stays outstanding. Never mark it passed by omission.
+
+Test foreground behaviour, focus loss and restoration separately. A human must check the physical touchscreen on the actual device. Simulated input cannot certify it.
+
 ## Visual verification and presentation
 
 Exercise the actual result. Inspect visible changes against the brief, including how the view settles after input. Test deterministic parts separately. Use local diagnostic captures where helpful. Keep enough failure evidence to reproduce the problem, including the revision, starting state, steps, expected and observed result and any useful frame or log. Report anything you could not inspect.
