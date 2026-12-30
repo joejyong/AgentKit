@@ -12,7 +12,7 @@ Start with the requested object and revision. Open a named document directly. Fo
 
 If a route is missing, use [aliases](../../Documentation/Retrieval.md) or the configured finder. Read the best two or three results. Broaden only to answer a specific gap. Repair routes when editing within scope. Report gaps during a review.
 
-When taking over, confirm the project, assignment, owner and revision. Check existing work before requesting a new run. Use history to find the relevant decision. Verify it against the original source and later corrections. Leave a link to the result, any unresolved choice and the next safe action so someone can resume without the previous conversation.
+To resume without the previous conversation, follow the current row to the task's State and [verify the handoff](Work.md#phase-boundaries). Read the linked brief and decisions for this change. Open a detailed log only to resolve a specific gap. For a revision, use the recorded parent and approved feedback. Do not search unrelated projects, private review material or old chats for missing context.
 
 ## Trust and privacy
 

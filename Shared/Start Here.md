@@ -28,7 +28,7 @@ Open a named document directly. For a system question follow [directory](../Docu
 
 When the handoff rule applies, plan [test storage and cleanup](Core/TestFiles.md) before creating builds or copies. Report what this run left behind and offer a choice before removing test builds.
 
-One person can own a task through verification. For a consequential choice or a handover between people or agents, see [delegated decisions](Core/Delegation.md). Project instructions determine who has authority.
+Respect solo requests. Before assigning work or making a consequential choice, check [team size and authority](Core/Delegation.md). To resume, follow the [existing checkpoint](Core/Work.md#phase-boundaries).
 
 Respect explicit revision pins and existing work. Ask before changing an unresolved permission. Never infer approval to implement, publish or sync from a template. After a successful sync reread changed instructions and the active rules. Check the inbox when enabled. Keep personal settings, secrets and private material out of shared files.
 

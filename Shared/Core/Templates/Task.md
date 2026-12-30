@@ -4,7 +4,12 @@ Give the requested result, acceptance criteria, limits, dependencies and related
 
 ## State
 
-Last verified input, revision, saved output, actual result, remaining uncertainty, pending or submitted work, next owner and action.
+Keep this section short and link to the current sources. Omit unused items.
+
+- Current brief, approved decisions, changed scope and affected files.
+- Exact baseline revision, saved output, verified result and pending or submitted work.
+- Steps to reproduce, affected tests or commands and links to evidence.
+- Open questions or approvals, next authorised action and owner.
 
 ## Decisions
 

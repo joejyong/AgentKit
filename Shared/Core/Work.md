@@ -2,7 +2,7 @@
 
 Use the agreed task record or a [small note](Templates/Task.md). Follow existing review points. Specs and numbered stages are optional unless explicitly adopted. A direct request covers the routine steps in scope. Planning and inspection alone grant no production changes.
 
-Keep one accountable owner. Split work where separate evidence or parallel progress justifies it. The owner verifies the combined result. For [delegated decisions](Delegation.md), report significant choices together with their effects and what the requester should check.
+Respect the [requested team size](Delegation.md#team-size-and-ownership). Report significant choices, their effects and what the requester should check.
 
 ## Before writing a change
 
@@ -27,8 +27,12 @@ Keep the test expectation visible. Try a known success and a known failure. If e
 | Durable choice | Link to the [scoped ADR](Decisions.md). Link back to supporting detail. |
 | Question for later | Link the owning heading from its topic and open list. |
 | A check ran | Record the initial failure or passing baseline and unchanged rerun with the revision and expected outcome. Link logs and record any user-approved test change. |
-| Material handoff | Replace one [current row](../../Documentation/AgentHandover.md). Preserve history with its owner before retiring a row. |
+| Phase boundary, material pause or completion | Replace one [current row](../../Documentation/AgentHandover.md) with the latest verified result, next step and a link to the task's State. |
 
-On restart, verify project identity, revision, saved outputs and outstanding changes before repeating a write. An export alone cannot prove an import. Preserve unresolved approvals, previous failed checks and the next safe step. Distinguish current results from older observations.
+## Phase boundaries
 
-At completion lead with the actual result, remaining risk and next action. Distinguish pending and submitted changes and identify unrelated shared files. Keep a teammate walkthrough separate from the task checkpoint. A routine answer needs no progress file.
+When moving between briefing, implementation, review and revision, refresh [State in the existing task](Templates/Task.md#state). Use short links to the current sources. Keep failures and dated results in the task and lasting choices in the indexed ADRs. Skip transcripts and duplicate status files.
+
+Continue in the same conversation or [resume from the checkpoint](Context.md). Before writing, verify the project, revision, saved outputs, outstanding changes and authority against State. If the revision conflicts or authority is missing, flag it and pause only the affected work. Ask the owner about material gaps.
+
+At completion follow the [delivery guidance](Testing.md#visual-verification-and-presentation). Distinguish pending and submitted changes and identify unrelated shared files. A routine answer needs no progress file.
