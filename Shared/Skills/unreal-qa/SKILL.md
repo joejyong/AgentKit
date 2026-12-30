@@ -14,6 +14,8 @@ If both are requested, share the inventory and separate findings by target. For 
 
 Use the [testing standard](../../Core/Testing.md) and [Unreal testing](../../Modules/Unreal/Testing.md). Inspect the original failure or passing baseline, the unchanged rerun and the test diff. Verify user approval for corrections. Check actual outcomes independently. Leave creative and full experience acceptance to the user.
 
+Start [unattended replay](../../Modules/Unreal/Testing.md#unattended-replay) offscreen. Keep simulated input, foreground QA and human touchscreen evidence separate. Report unavailable checks and continue.
+
 ## Lead the review
 
 Recover the workspace instructions, [Kit startup](../../Start%20Here.md), current task, accepted brief and standards. Identify the candidate hash or exact project revision, parent, relevant workstream, scope and delivery class. Record unknowns. Prefer independently authored expected outcomes. A prior app can contain defects. Do not grade provisional wireframe visuals against production styling.

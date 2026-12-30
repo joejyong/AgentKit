@@ -2,6 +2,17 @@
 
 Apply [Red-Green-Refactor](../../Core/Testing.md) to deterministic behaviour. Use the project's existing runner, Automation filters and [paths](Paths.md). Choose a check that can observe the promised result.
 
+## Unattended replay
+
+Apply [desktop access](../../Core/Testing.md#desktop-access). Prefer deterministic replay whenever it covers the test. Start offscreen in both modes, including for a single case. Use a virtual input user or equivalent that exercises the real application controls without driving the desktop. Direct state changes can prepare a scene but do not prove the visitor route.
+
+1. Identify the exact build, world, target resolution and runner. For projects with JourneyReplay, use the project's verified file runner or supported runtime binding. Do not assume either exists. Otherwise use the smallest supported automation that observes the same behaviour.
+2. Run one offscreen smoke check with rendering enabled. Where supported pass `-RenderOffscreen`. Confirm the actual viewport and image, ready state and intended handler. Verify the desktop keeps focus and pointer control. A hidden console or a windowed game does not establish this.
+3. Use a bounded command to wait, replay, verify and exit. Check the build ID, intended cases, visible result, timeout, cancellation and zero residual contacts. Zero executed cases or a missing trace cannot pass. Retain first failures and return a compact result without repeated model polling.
+4. If offscreen execution is unsupported or takes focus, stop the affected test. In Present mode defer foreground work and continue independent tests. Away permits foreground checks for that run only when the runner can yield on human input. No automatic visible retry. Browser or editor interaction follows the same desktop boundary.
+
+Check foreground behaviour, focus loss, window activation and restoration separately. Record simulated touches as simulated. A human must verify the physical touchscreen, reach and real contact behaviour. Leave those results pending until observed.
+
 ## During development
 
 - **Feature.** Pick one outcome from the agreed brief. Write the smallest focused test that fails for the missing behaviour. Implement it, rerun the same test and repeat after any refactor.

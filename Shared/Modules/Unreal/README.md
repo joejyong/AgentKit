@@ -1,5 +1,7 @@
 # Unreal Engine 5.7 authoring and checks
 
+Start with [unattended replay](Testing.md#unattended-replay) for automated tests. Keep the interactive desktop available.
+
 ## Find the installed tools
 
 Read the selected `.uproject`, the relevant plugin descriptors and the project's instructions. Confirm the engine version, editor and game targets, owned source, startup map and unsaved packages. Follow the installed plugin's guide and verify its current implementation. Skip missing optional integrations. The project works from local files and standard Unreal tools.

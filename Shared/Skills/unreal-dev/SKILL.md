@@ -17,6 +17,8 @@ A question calls for an answer. A brief or impact review produces a proposal. An
 
 Before implementation, follow [Red-Green-Refactor](../../Core/Testing.md) and [Unreal testing](../../Modules/Unreal/Testing.md). Show a focused failing case for new behaviour, reproduce a bug before fixing it and establish a passing baseline before refactoring. Get user approval before changing any test or its criteria.
 
+For automated checks use [unattended replay](../../Modules/Unreal/Testing.md#unattended-replay) offscreen first. Respect the assigned desktop mode and leave physical touch to a human.
+
 ## Start Project
 
 For a new project or application, read [the intake and setup guide](references/start.md). Use the [brief and paths](../../Modules/Unreal/Paths.md) to separate structure from navigation and describe visible outcomes. Reuse approved design, copy, assets and project decisions. A separately authorised first build starts from those records. Ask only about material gaps.
