@@ -1,11 +1,17 @@
 ---
 name: unreal-dev
-description: Start Project, Update Project or Refactor Project for Unreal. Turn team notes and wireframes into a brief, prototype, production build, approved revision or staged migration with Agent Kit. Use unreal-qa for independent review.
+description: Brief Project, Start Project, Update Project or Refactor Project for Unreal. Turn notes and designs into a brief, assess changes or implement authorised work. Use unreal-qa for independent review.
 ---
 
 # Unreal Dev
 
 Choose the starting point from the request and the actual workspace. Follow the [current task](../../Core/Work.md#phase-boundaries) in this conversation or a new one. Respect the [requested team size](../../Core/Delegation.md#team-size-and-ownership).
+
+## Brief Project
+
+For a briefing request, use the [six briefing questions](references/start.md#six-briefing-questions). Work from current sources and decisions. Return the proposed experience, agreed choices and material open questions. Write briefing documents only when authorised, then stop for review.
+
+An approved design or a description of the eventual build does not authorise setup or implementation. If intent is mixed, finish the brief and clarify the next action before creating a project, importing assets, coding or packaging. An explicit build request can use an agreed brief directly.
 
 ## Recover the work
 
@@ -24,6 +30,8 @@ For a new project or application, read [the intake and setup guide](references/s
 For a functional wireframe, propose a prototype that answers a specific question and identify provisional content. For a full candidate, enumerate the complete inventory, the golden path through the intended experience and focused checks for individual behaviours.
 
 ## Update Project
+
+Start with an impact assessment. Revisit only the [briefing areas](references/start.md#six-briefing-questions) affected by the change or its dependencies. Preserve the rest. A new film may reopen audio and playback choices. A label edit rarely does. Ask only about material gaps and stop at the assessment if that is all the developer requested.
 
 Recover the exact parent package and matching source, approved feedback and outstanding work. Check the identities before editing. Use the [project records](../../Core/Context.md). Do not search unrelated projects, private review material or historical chats. If the parent conflicts or authority is unclear, ask the owner before proceeding with that change.
 
