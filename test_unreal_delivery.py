@@ -74,6 +74,19 @@ class UnrealDelivery(unittest.TestCase):
                    for s in sections[1:]}
         self.assertTrue(anchors.get(route.partition("#")[2], "").strip(), "Empty or missing section")
 
+    def test_brief_development_and_review_link_to_one_control_check(self):
+        dev = self.workflow("unreal-dev")
+        pages = [self.follow(dev, "references/start.md"),
+                 self.follow(dev, "references/interaction.md"),
+                 self.follow(self.workflow("unreal-qa"), "references/build.md")]
+        path = "../../../Modules/Unreal/Testing.md#check-review-controls"
+        for page in pages:
+            with self.subTest(page=page.name):
+                guide = self.follow(page, path)
+                text = guide.read_text(encoding="utf-8")
+                body = text.partition("\n## Check review controls\n")[2].split("\n## ")[0]
+                self.assertTrue(body.strip(), "Control check is missing or empty")
+
     def test_qa_preserves_required_evidence_and_respects_team_size(self):
         qa = self.workflow("unreal-qa")
         selector = self.root / ".agents/skills/unreal-qa/SKILL.md"
