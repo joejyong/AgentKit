@@ -2,6 +2,21 @@
 
 Recover the developer's intent from their notes, approved design, assets and existing decisions. Ask only for what changes the next step. A useful question might be “The preview lets people try two colours. Should Home clear the selection for the next person?”
 
+## Six briefing questions
+
+Use these as conversation prompts for an initial brief. Review the supplied sources first. Cover all six areas, reflecting back what is known and asking about gaps in natural groups. Use the examples to jog the developer's memory. Skip irrelevant examples and do not repeat answered questions.
+
+| Area | Ask the developer |
+| --- | --- |
+| Experience | Who is it for, what should they accomplish or remember, and what is a complete visit from entry to exit? |
+| Creative direction | What should it look and feel like? Consider lighting, colour, materials, camera framing, pace and transitions. |
+| Interaction | How should people navigate, learn the controls and recover? Consider touch, gestures, accessibility, interruptions and reset. |
+| Content | What 2D assets, 3D models, copy, languages and video are needed? What about audio, such as music, voice or effects, or is it intentionally silent? |
+| Engineering | Which devices, performance targets, frameworks, plugins and data sources matter? Consider UI ownership, world effects and offline operation. |
+| Delivery | What should this phase deliver, who reviews it and what will show that it works? Consider prototype versus full build, packaging and device checks. |
+
+Always settle or flag audio in the initial brief. If unspecified, ask explicitly. If sound is wanted, identify who supplies it and when. If silence is agreed, record it. Do not infer silence from missing files. Keep project-specific techniques and settings with that project.
+
 ## Write the application brief
 
 Use the [short brief and example](../../../Modules/Unreal/Paths.md). Reuse the project's application document and decision records. Offer a structure for new work, then follow the developer's choice of locations. Keep one source for each decision.
@@ -17,7 +32,7 @@ Record accepted revisions and deferred items. For material creative gaps, explai
 
 ## When authorised to create the project
 
-Start from the [current task and brief](../../../Core/Work.md#phase-boundaries). Reuse settled answers. Follow [Unreal testing](../../../Modules/Unreal/Testing.md) through the first packaged candidate.
+Start from the [current task and brief](../../../Core/Work.md#phase-boundaries). Reuse settled answers. For setup alone, stop after verifying the agreed setup. For an authorised build, follow [Unreal testing](../../../Modules/Unreal/Testing.md) through the agreed candidate.
 
 Verify the destination, existing work, project rules, free space, tools, engine and approved plugin revisions. Agree who owns integration, editor access and packaging. For a timed trial, start before setup and record the first command, first extraction, QA completion, interventions, elapsed time and any known token costs. Keep prior implementations and reviewer answers outside a clean trial. Disclose any exposure.
 
