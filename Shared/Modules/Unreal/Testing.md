@@ -16,8 +16,10 @@ Record the exact filter, target, revision, expected case names and observed resu
 
 ## Milestones and packages for QA
 
-At an agreed milestone or when preparing a release package for QA, run the full automation suite and validate the exact package. Record the build identity, configuration and hash. Cold-launch the staged or extracted candidate. Exercise the golden path, affected focused paths and recovery on that candidate. Check the visible outcome at each step. Keep editor, packaged and device results separate. Record skipped or blocked checks.
+At agreed milestones and QA releases, run the full automation suite and validate the exact package. For every candidate, from the first build through later revisions, identify the package, configuration, hash and matching source revision or snapshot. Preserve the previous candidate.
+
+Cold-launch the staged or extracted candidate at the target resolution. Exercise the golden path, affected focused paths, reset and recovery. Inspect each visible outcome against the [brief](Paths.md#visual-direction), including transitions and settled states. Local captures can help. Keep editor, packaged and device results separate. Give independent QA the [replay steps](Paths.md#handoff) and known limits, including skipped or blocked checks.
 
 An independent reviewer checks the original failure, the test changes and evidence on the supplied build. Reuse matching reports where appropriate. Keep the agreed tests intact. Never weaken a check for a pass. Preserve the failure and obtain explicit user approval before changing a test, reference image, fixture, tolerance or expected result.
 
-For lighting, composition and other creative decisions, show comparable captures. Report technical results separately. Only the user can accept artistic work and the complete experience.
+Follow [visual verification and presentation](../../Core/Testing.md#visual-verification-and-presentation). Give the user the runnable candidate and the exact sequence to inspect. Honour agreed QA deliverables. Only the user can accept artistic work and the complete experience.
