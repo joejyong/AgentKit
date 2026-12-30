@@ -1,0 +1,80 @@
+"""Check what a project can find through its installed rules and checkpoint."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+SOURCE = Path(__file__).resolve().parent / "Shared"
+
+
+class Delivery(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory(prefix="Kit delivery ")
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name).resolve()
+        self.kit = self.root / "Agent Kit"
+        self.shared = self.kit / "Shared"
+        self.install()
+
+    def cli(self, script, *args):
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-X", "utf8", script, *args],
+            cwd=self.root, capture_output=True, encoding="utf-8", timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result.stdout
+
+    def install(self):
+        self.cli(SOURCE / "kit.py", "setup", self.root, "--entry", "--apply")
+
+    def guide(self, path):
+        return (self.shared / path).read_text(encoding="utf-8")
+
+    def test_visual_review_distinguishes_evidence_and_requested_outputs(self):
+        required = self.cli(self.shared / "kit.py", "rules").split("\nREQUIRED\n")[1].split("\nRECOMMENDED")[0]
+        self.assertIn("Core/Testing.md", required)
+        self.assertIn("inspect visible changes", required.lower())
+        testing = self.guide("Core/Testing.md").lower()
+        self.assertNotIn("present comparable captures to the user", testing)
+        for term in ("runnable", "failure evidence", "diagnostic", "presentation", "requested",
+                     "review agreement", "independent", "approval pending"):
+            with self.subTest(term=term):
+                self.assertIn(term, testing)
+        self.assertIn("Testing.md#visual-verification-and-presentation", self.guide("Core/Review.md"))
+
+    def test_checkpoint_survives_setup_and_routes_to_the_active_task(self):
+        docs = self.kit / "Documentation"
+        checkpoint = docs / "AgentHandover.md"
+        task = docs / "Tasks/Export.md"
+        task.write_text("# Export\n\n## State\n\nParent v7. Retest Save with python check_save.py.\n",
+                        encoding="utf-8")
+        with checkpoint.open("a", encoding="utf-8") as page:
+            page.write("\n[Resume export](Tasks/Export.md#state)\n")
+        records = (self.kit / "Project.json", checkpoint, task)
+        before = {path: path.read_bytes() for path in records}
+        self.install()
+        self.assertEqual(before, {path: path.read_bytes() for path in records})
+        self.cli(self.shared / "kit.py", "rules", "--verify")
+        self.cli(self.shared / "kit.py", "check")
+        rules = self.cli(self.shared / "kit.py", "rules")
+        self.assertIn("phase boundary", rules.lower())
+        self.assertIn("Core/Work.md", rules)
+        self.assertIn("Work.md#phase-boundaries", self.guide("Core/Context.md"))
+        state = self.guide("Core/Templates/Task.md").split("## State")[1].split("## Decisions")[0].lower()
+        for term in ("brief", "baseline", "scope", "files", "tests", "authorised"):
+            with self.subTest(term=term):
+                self.assertIn(term, state)
+
+    def test_team_size_applies_before_assigning_work(self):
+        self.assertIn("Core/Delegation.md", self.guide("Start Here.md"))
+        self.assertIn("solo", self.guide("Start Here.md").lower())
+        delegation = self.guide("Core/Delegation.md").lower()
+        for term in ("solo", "spawn", "test runners", "parallel", "file", "lead", "integration", "blockers"):
+            with self.subTest(term=term):
+                self.assertIn(term, delegation)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -4,9 +4,9 @@ Each key under `rules` has one of three values. Required applies whenever trigge
 
 | Key | Trigger and action |
 | --- | --- |
-| testFirst | Required before implementation. Follow [Red-Green-Refactor](Core/Testing.md), reproduce bugs first, baseline refactors and keep the original failure. Test changes require user approval. |
+| testFirst | Required before implementation. Follow [Red-Green-Refactor](Core/Testing.md), reproduce bugs first, baseline refactors and keep the original failure. Test changes require user approval. [Verify visible changes](Core/Testing.md#visual-verification-and-presentation) even when no media is requested. |
 | decisions | For system questions or changes, [consult and index decisions](Core/Decisions.md). |
-| handoff | Plan [test storage and cleanup](Core/TestFiles.md). At a material pause or completion, [update state and the current row](Core/Work.md) and offer choices for remaining test builds. |
+| handoff | Plan [test storage and cleanup](Core/TestFiles.md). At a phase boundary, material pause or completion, [update State and the current row](Core/Work.md#phase-boundaries) and offer choices for remaining test builds. |
 | review | Before publishing, [check decisions, scope, evidence and files](Core/Review.md). |
 | writing | Use the writing guide for replies and documents. |
 | search | When navigation fails, search permitted notes for the relevant object. |

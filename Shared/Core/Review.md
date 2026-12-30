@@ -4,7 +4,7 @@
 
 Test the action they are about to take, including the return or retry when relevant. Shared code needs a combined check of the affected build. An isolated preview can stand on its own evidence. State which revision ran, what passed, what failed and what still needs human judgement. A successful exit or a completion message alone can hide a failed assertion. Flag any change to the acceptance rule.
 
-For [an additional reviewer](Delegation.md#spend-review-time-where-it-helps), explain what remains uncertain. Distinguish the author’s checks from independent checks and human approval.
+Follow [visual verification and presentation](Testing.md#visual-verification-and-presentation). Check that the user can reach the changed state and that agreed comparison coverage is complete. For [an additional reviewer](Delegation.md#spend-review-time-where-it-helps), explain what remains uncertain. Distinguish the author’s checks from independent checks and human approval.
 
 ### When a test measures the wrong thing
 

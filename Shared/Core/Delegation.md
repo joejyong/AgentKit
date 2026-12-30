@@ -1,6 +1,10 @@
 # Who decides and who checks
 
-The task owner can carry a job through to completion alone. Use the parts below that help with this assignment. No role requires a new agent. Respect project rules, required reviews and the permissions already granted.
+## Team size and ownership
+
+Respect the requested team size. For solo work, do not spawn other agents or delegate to them. Local scripts, builds, test runners and bounded parallel processes remain available. Keep any required independent review pending for its reviewer.
+
+Delegate only when authorised. Give each specialist an independent scope, a narrow question, the necessary inputs and an observable outcome. Name one owner per file or output and keep write scopes separate. Ask for a short return covering changes, tests, evidence, risks and blockers. The lead owns integration and verifies the combined result.
 
 ## Resolve the choice once
 
@@ -28,4 +32,4 @@ Record who decided, when and what it covers. Check that the answer still applies
 
 Name the failure a second person could catch and how they would check it. Prefer an existing qualified peer. If needed and permitted, ask one fresh reviewer to examine just that evidence. A co-author can investigate but cannot provide an independent sign-off. When a required review is unavailable, hold the affected sign-off and continue safe work.
 
-Match the handover to the work. A new visual direction may need a comparison at every step. A mature implementation may need only a verified result and the next action to try. If the owner is away, prepare alternatives and consolidate the catch-up. Preserve the same approval boundaries.
+Follow the [agreed review scope](Testing.md#visual-verification-and-presentation). If the owner is away, keep unresolved choices open.

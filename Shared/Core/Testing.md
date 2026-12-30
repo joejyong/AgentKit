@@ -32,7 +32,17 @@ If a test appears wrong, stop that change. Show the user the original expectatio
 
 Use focused checks during development. Follow real dependencies and expand when a failure or shared change warrants it. Run the full automation suite and validate the exact packaged candidate at agreed milestones and releases for QA. Honour stricter project gates. Never infer broad coverage from a count of passes.
 
-For lighting, composition and other artistic work, present comparable captures to the user. Test any deterministic parts separately. For the complete experience, have an independent reviewer exercise the intended paths and recovery on the actual candidate. Record any missing coverage. Only the user can approve the creative result and end-to-end experience. Leave approval pending until they do.
+For the complete experience, have an independent reviewer exercise the intended paths and recovery on the actual candidate. Record missing coverage. Only the user can approve the creative result and end-to-end experience. Leave approval pending until they do.
+
+## Visual verification and presentation
+
+Exercise the actual result. Inspect visible changes against the brief, including how the view settles after input. Test deterministic parts separately. Use local diagnostic captures where helpful. Keep enough failure evidence to reproduce the problem, including the revision, starting state, steps, expected and observed result and any useful frame or log. Report anything you could not inspect.
+
+By default, return the working deliverable, how to run it, focused results, gaps and decisions needed. For a runnable result, give the user an exact scene, state or short sequence to inspect directly.
+
+Create presentation media only when requested or required by the deliverable or review agreement. A short clip calls for that clip alone. Skip unsolicited walkthrough videos, screenshot packs, galleries, interactive review sites, decks and custom recording code or encoders.
+
+Honour independent QA requirements, including any agreed comparison media and coverage. Requested websites, videos, research outputs, artwork and media used in the product stay in scope.
 
 ## Record enough to review
 
