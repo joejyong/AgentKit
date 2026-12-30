@@ -10,6 +10,8 @@ Derive checkpoints from the [brief and paths](../../../Modules/Unreal/Paths.md),
 
 Before queuing replays, identify which outcomes already have reliable evidence, which need a new observation and which are blocked. Group cases with the same reason. A stale report, wrong build or missing assertion leaves the affected outcome unverified. For a requested defect retest, reproduce the original case and exercise affected neighbours.
 
+For a full review, [check review controls](../../../Modules/Unreal/Testing.md#check-review-controls) at the start of the independent visit. Use its opening steps as the smoke check. If that route is blocked, lead with the blocker and leave affected visual judgements open.
+
 ## Reuse a deterministic run
 
 1. For a JSON plan, `kit.py paths <plan>` checks structure offline. It cannot drive the build or judge the experience.

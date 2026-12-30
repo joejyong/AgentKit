@@ -2,6 +2,8 @@
 
 Use the adopted project or workstream profile. Where it is silent, recommend concrete values and label assumptions. Keep trial values local to the brief until the developer agrees to reuse them.
 
+Trace one press through the actual viewport, controller, UI and pawn. Check the active classes, including Blueprint children, before bypassing a framework route. Distinguish display layers that ignore hits from controls that receive input. Keep unclaimed gestures available to the world. If presentation changes who receives input, revisit that decision and [check review controls](../../../Modules/Unreal/Testing.md#check-review-controls) early.
+
 - Define a stable key and one live owner for each destination. Keep visit state outside disposable views. Related actors use their domain manager. The manager observes the scene owner and coordinates the members. Keep local behaviour in the member. Recreate a view without losing selection, pan, page or the next valid input.
 - Give each interaction a visible response. Prefer a local crossfade for changed content, with shared controls steady. Use one elapsed-time clock and eased progress for linked camera and selection movement. Keep the destination visible after arrival. A first selection has no stale route to replay.
 - Keep valid outgoing imagery until the target is usable. For an unsafe world swap, use an opaque cover, change the world while covered, then reveal after readiness. For cold start, show an independent loading surface, a useful wait state, a bounded failure and a safe recovery. Never leave an indefinite black screen.

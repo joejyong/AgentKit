@@ -37,6 +37,14 @@ Keep the agreed tests intact. Never weaken a check for a pass. Preserve the fail
 
 Follow [visual verification and presentation](../../Core/Testing.md#visual-verification-and-presentation). Give the user the runnable candidate and the exact sequence to inspect. Honour agreed QA deliverables. Only the user can accept artistic work and the complete experience.
 
+## Check review controls
+
+Name the controls for the installation and for review separately. Prove the first interaction early and on the packaged candidate before long tests or recording. For a Windows mouse review, start cold with a single click, use the first ready control after a transition, drag in the world, release, open a detail and return. Adapt the steps to the product. Check both the receiving handler and the visible result where observable.
+
+Use the actual input route for each required control. Simulated touch cannot prove a mouse click. Offscreen pointer replay cannot prove foreground focus or physical touch. Respect the desktop permissions for this run. Report unavailable checks separately.
+
+If a required route fails, report the first failed action and stop dependent runs. Preserve evidence. Continue only useful independent checks in scope. Never treat a different device passing as clearance for the failed route.
+
 ## Review developer evidence
 
 Derive expected outcomes from the brief before reading results. Use the [handoff](Paths.md#handoff) to check coverage before scheduling tests. Match the package hash, source revision, relevant settings and inputs. Check what each assertion, log or frame actually proves. A successful tap alone cannot verify the resulting screen.

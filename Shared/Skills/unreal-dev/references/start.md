@@ -10,12 +10,14 @@ Use these as conversation prompts for an initial brief. Review the supplied sour
 | --- | --- |
 | Experience | Who is it for, what should they accomplish or remember, and what is a complete visit from entry to exit? |
 | Creative direction | What should it look and feel like? Consider lighting, colour, materials, camera framing, pace and transitions. |
-| Interaction | How should people navigate, learn the controls and recover? Consider touch, gestures, accessibility, interruptions and reset. |
+| Interaction | What controls will visitors and reviewers each use? Consider a touchscreen installation reviewed by mouse, gestures, accessibility, interruptions and reset. |
 | Content | What 2D assets, 3D models, copy, languages and video are needed? What about audio, such as music, voice or effects, or is it intentionally silent? |
-| Engineering | Which devices, performance targets, frameworks, plugins and data sources matter? Consider UI ownership, world effects and offline operation. |
+| Engineering | Which devices, performance targets, frameworks, plugins and data sources matter? Check the existing UI and input owners, world effects and offline operation. |
 | Delivery | What should this phase deliver, who reviews it and what will show that it works? Consider prototype versus full build, packaging and device checks. |
 
 Always settle or flag audio in the initial brief. If unspecified, ask explicitly. If sound is wanted, identify who supplies it and when. If silence is agreed, record it. Do not infer silence from missing files. Keep project-specific techniques and settings with that project.
+
+Record the [review controls](../../../Modules/Unreal/Testing.md#check-review-controls) and the project's UI preference. Check the active controller, HUD, root widgets and plugin examples before proposing a replacement. If the project uses or prefers CommonUI, start there for controls and navigation. UMG composition and custom Slate drawing can coexist with it. Explain any departure and resolve material changes with the developer.
 
 ## Write the application brief
 
