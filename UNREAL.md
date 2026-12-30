@@ -17,6 +17,8 @@ After changing a tool or its schema, update the owning declaration, version, gui
 
 ## Develop and review
 
+Follow [the shared testing standard](Shared/Core/Testing.md) and [Unreal testing](Shared/Modules/Unreal/Testing.md). Use focused tests during development. Run full automation and validate the exact package at milestones and for QA releases. The user approves test corrections, artistic work and the complete experience.
+
 Use [Unreal Dev](Shared/Skills/unreal-dev/SKILL.md) to start, update or refactor a project and [Unreal QA](Shared/Skills/unreal-qa/SKILL.md) for an independent review. Keep the developer's approved brief and revisions with the project. Use [golden and focused paths](Shared/Modules/Unreal/Paths.md) for repeatable checks. A path plan describes expected outcomes. Run the actual checks with the project's own tools.
 
 Choose `--profile unreal-perforce` for a new team installation using Perforce. The standalone setup command does not change a read-only stream import. An existing import follows its stream owner's update process. Preserve provider settings, project instructions and earlier decisions.

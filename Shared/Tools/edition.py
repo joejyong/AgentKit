@@ -78,6 +78,8 @@ def instructions(c, level):
     if level == "required" and c["rules"]["unreal"] != "off":
         actions.append("- UE 5.9: Use Skills/unreal-dev/SKILL.md for development or "
                        "Skills/unreal-qa/SKILL.md for review. Read Modules/Unreal/README.md for setup. Verify the actual editor and runtime separately.")
+        actions.append("- Use focused Unreal checks during development. Run full automation and validate "
+                       "the package at milestones and for QA releases. (Modules/Unreal/Testing.md)")
     return actions
 
 
@@ -86,6 +88,7 @@ def verify(shared, c):
         for path in ("Modules/Unreal/Capabilities.md", "Modules/Unreal/capabilities.py",
                      "Modules/Unreal/Paths.md", "Modules/Unreal/paths.py", "Modules/Unreal/bootstrap.py",
                      "Modules/Unreal/engine_discovery.py",
+                     "Modules/Unreal/Testing.md",
                      "Skills/unreal-dev/SKILL.md", "Skills/unreal-qa/SKILL.md"):
             if not (shared / path).is_file():
                 raise ValueError(f"Missing {path}. Update from the full distribution.")
