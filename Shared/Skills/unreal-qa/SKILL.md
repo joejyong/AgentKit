@@ -12,6 +12,8 @@ Start from the developer’s question or a specific observation. Select the revi
 
 If both are requested, share the inventory and separate findings by target. For a narrow question run only the relevant checks. Do not turn a review into a refactor or an installation.
 
+Use the [testing standard](../../Core/Testing.md) and [Unreal testing](../../Modules/Unreal/Testing.md). Inspect the original failure or passing baseline, the unchanged rerun and the test diff. Verify user approval for corrections. Check actual outcomes independently. Leave creative and full experience acceptance to the user.
+
 ## Lead the review
 
 Recover the workspace instructions, [Kit startup](../../Start%20Here.md), current task, accepted brief and standards. Identify the candidate hash or exact project revision, parent, relevant workstream, scope and delivery class. Record unknowns. Prefer independently authored expected outcomes. A prior app can contain defects. Do not grade provisional wireframe visuals against production styling.

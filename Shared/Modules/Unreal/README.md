@@ -15,6 +15,8 @@ Use the project's own build scripts, commandlets or Automation tests when availa
 
 ## Brief and verification
 
+Follow [Unreal testing](Testing.md) before implementation. Use focused checks during development. Run full automation and validate the candidate at milestones and for QA releases.
+
 Keep the [brief, paths and handoff](Paths.md) with the project. Choose the smallest useful smoke test before a full replay. Reuse the project's verified runner or agreed manual steps. `kit.py paths <plan>` checks an optional JSON plan offline.
 
 ## Builds and test copies

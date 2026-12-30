@@ -4,6 +4,8 @@ Choose the expected outcome from the delivery class. A prototype should answer i
 
 ## Before running
 
+Apply [Unreal testing](../../../Modules/Unreal/Testing.md). For a focused retest, repeat the original case and affected paths. At a milestone or QA release, verify the full automation report against the exact revision and validate the supplied package. Record missing evidence and keep the user's acceptance separate.
+
 Identify the exact build, hash, platform, flags, extracted root, device, source snapshot, effective rules and applicable rubric. Record the comparison target and any intentional differences. Separate builder results, fresh reviewer tests and human approval. Keep the original package untouched and use a separate profile. Use approved devices, input, data and test paths.
 
 ## Reuse a deterministic run

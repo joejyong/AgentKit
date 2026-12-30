@@ -4,6 +4,8 @@ Identify the requested boundary. A feature-level change does not require a whole
 
 ## Establish the baseline
 
+Run the [focused feature checks](../../../Modules/Unreal/Testing.md) before editing. Capture current behaviour with a passing test if needed. Compare with the same checks after each step. Identify any pre-existing failure separately.
+
 - Read current instructions, outstanding changes and constraints. Inventory the descriptor, actual targets, engine, plugin pins, assets, public interfaces, content dependencies, startup owners, save formats, input routes and packaging steps. Trace a caller, state change and teardown.
 - When records are absent, separate verified current behaviour from evidence-backed inference and unresolved intent. Never invent the original developer's reasoning. Add a dated baseline to the agreed record when authorised. If Kit adoption is requested, preserve project-owned instructions and settings. Preview changes through the supported installer. Do not assume a source-control provider.
 - Preserve a recoverable revision or approved private copy and identify everything needed to run it. Record the agreed experience, fragile edge cases, performance, save compatibility and a failure. If a target cannot run, show why and decide what evidence is sufficient for the affected step.

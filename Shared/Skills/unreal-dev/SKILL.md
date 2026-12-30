@@ -15,6 +15,8 @@ Use [the UE 5.7 local workflow](../../Modules/Unreal/README.md#local-test-workfl
 
 A question calls for an answer. A brief or impact review produces a proposal. An explicit build or fix request covers normal implementation and verification within that scope. Reuse prior approvals. Keep design suggestions separate from agreed changes. An approved setup can include creating the project. If the Kit is missing, use the [installation guide](../install-agent-kit/SKILL.md) for authorised setup. Continue useful briefing without a Kit. Never infer a sync, migration, trust change, submission, publication or deployment from starting a skill.
 
+Before implementation, follow [Red-Green-Refactor](../../Core/Testing.md) and [Unreal testing](../../Modules/Unreal/Testing.md). Show a focused failing case for new behaviour, reproduce a bug before fixing it and establish a passing baseline before refactoring. Get user approval before changing any test or its criteria.
+
 ## Start Project
 
 For a new project or application, read [the intake and setup guide](references/start.md). Recover the call, approved design, copy and assets before asking questions. For an existing workspace, reuse project-level decisions. For a functional wireframe, propose a prototype that answers a specific question and clearly identifies provisional content. Use the [brief and paths](../../Modules/Unreal/Paths.md) to separate the structure from navigation. Confirm open creative choices with the developer. For a full candidate, enumerate the complete inventory, the golden path through the intended experience and focused checks for individual behaviours.
