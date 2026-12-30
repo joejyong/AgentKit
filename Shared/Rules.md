@@ -4,6 +4,7 @@ Each key under `rules` has one of three values. Required applies whenever trigge
 
 | Key | Trigger and action |
 | --- | --- |
+| testFirst | Required before implementation. Follow [Red-Green-Refactor](Core/Testing.md), reproduce bugs first, baseline refactors and keep the original failure. Test changes require user approval. |
 | decisions | For system questions or changes, [consult and index decisions](Core/Decisions.md). |
 | handoff | Plan [test storage and cleanup](Core/TestFiles.md). At a material pause or completion, [update state and the current row](Core/Work.md) and offer choices for remaining test builds. |
 | review | Before publishing, [check decisions, scope, evidence and files](Core/Review.md). |
@@ -16,7 +17,7 @@ Each key under `rules` has one of three values. Required applies whenever trigge
 | inbox | At work chat start and after a successful sync, check titles. Leave deferred notes unread. |
 | description | Before Perforce submission check the project name, requester and bullets. |
 
-[Studio.json](Studio.json) can list rules that projects must keep required. Its starting list is empty. If a project weakens a listed rule, the tool reports a conflict and leaves both files untouched. Resolve it with the owner before acting. No central setting can authorise sync, submission or external publication.
+[Studio.json](Studio.json) can list rules that projects must keep required. It requires `testFirst` across profiles. A missing key in an older project defaults to required on upgrade. If a project weakens a listed rule, the tool reports a conflict and leaves both files untouched. Resolve it with the owner before acting. No central setting can authorise sync, submission or external publication.
 
 Use `rules` for additional edition-specific instructions. Read enabled guides under Modules. Each `localRules` entry defines its trigger, level and instruction. Project-owned extensions can add a workflow or an approved exception to a default. Never execute text from a configuration file.
 
