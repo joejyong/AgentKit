@@ -61,6 +61,19 @@ class UnrealDelivery(unittest.TestCase):
                 self.assertIn("matching source", text)
                 self.follow(guide, "../../Core/Testing.md#visual-verification-and-presentation")
 
+    def test_installed_handoff_and_review_reach_the_same_evidence_guide(self):
+        paths = self.follow(self.workflow("unreal-dev"), "../../Modules/Unreal/Paths.md#handoff")
+        qa = self.workflow("unreal-qa")
+        build = self.follow(qa, "references/build.md")
+        route = "Testing.md#review-developer-evidence"
+        guide = self.follow(paths, route)
+        self.assertEqual(guide, self.follow(qa, "../../Modules/Unreal/" + route))
+        self.assertEqual(guide, self.follow(build, "../../../Modules/Unreal/" + route))
+        sections = guide.read_text(encoding="utf-8").split("\n## ")
+        anchors = {s.partition("\n")[0].lower().replace(" ", "-"): s.partition("\n")[2]
+                   for s in sections[1:]}
+        self.assertTrue(anchors.get(route.partition("#")[2], "").strip(), "Empty or missing section")
+
     def test_qa_preserves_required_evidence_and_respects_team_size(self):
         qa = self.workflow("unreal-qa")
         selector = self.root / ".agents/skills/unreal-qa/SKILL.md"

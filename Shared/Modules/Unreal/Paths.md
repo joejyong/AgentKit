@@ -129,7 +129,7 @@ Use these lines in the [existing task](../../Core/Work.md#phase-boundaries). Omi
 | --- | --- |
 | Target | Approved brief and plan revisions, parent, package path and hash, matching source, device, resolution and scope |
 | Replay | Working directory, verified command or steps to reach each changed state, setup, reset, time limit, input method and first smoke case |
-| Evidence | Self-check or independent review, path and checkpoint IDs, expected and observed outcomes, links, elapsed time and gaps |
+| Evidence | Link the existing report by path or checkpoint. Include who ran it, relevant settings and inputs, expected and observed outcomes, assertions or frames, elapsed time and gaps. |
 | Revision | Proposed change, what must survive, developer's decision or open question, owner and smallest useful retest |
 
-See [Build Review](../../Skills/unreal-qa/references/build.md) for replay and evidence. Hand only agreed changes to [Update Project](../../Skills/unreal-dev/SKILL.md#update-project).
+Point QA to [the evidence and any checks still needed](Testing.md#review-developer-evidence). Reuse existing records. See [Build Review](../../Skills/unreal-qa/references/build.md) for replay and evidence. Hand only agreed changes to [Update Project](../../Skills/unreal-dev/SKILL.md#update-project).

@@ -4,7 +4,7 @@ Choose the disciplines that can produce distinct evidence. A solo reviewer can c
 
 | Specialist | Build Review | Project Review |
 | --- | --- | --- |
-| Functional QA | Exercise the route inventory, copy, media, returns and clean re-entry. Prove expected and actual destinations independently. | Map requirements to executable cases. Identify missing fixtures, unowned features and untestable dependencies. |
+| Functional QA | Reconcile the route inventory with developer evidence. Observe the golden path and recovery. Target gaps in copy, media, returns and clean re-entry. | Map requirements to executable cases. Identify missing fixtures, unowned features and untestable dependencies. |
 | UI | Inspect native screens, text, hierarchy, clipping, contrast, states, focus and transition layers against the approved design. | Inspect widget responsibilities, reusable components, layout scaling, styles, data binding and designer controls. |
 | UX and input | Verify task completion, alternate reach, gestures, timing, cancellation, accessibility and recovery. Identify assumptions needing user research. | Trace actions to state owners and back. Flag hidden gesture dependencies, ambiguous navigation or duplicated state. |
 | Destructive and recovery testing | On disposable copies, try missing, malformed, delayed and stalled resources, interrupted transitions, boundary input and recovery. | Inspect migration, rollback, stale callbacks and save compatibility. Exercise faults only in an authorised isolated environment. |
@@ -13,7 +13,7 @@ Choose the disciplines that can produce distinct evidence. A solo reviewer can c
 
 ## Assignment to each reviewer
 
-Provide the review target and hash or revision, assigned discipline, deciding question, agreed expectations, permitted inputs and actions, output location, time or resource constraints and required evidence. Do not tell the reviewer what result to find. Each returns passed, failed and unverified cases, reproducible findings, evidence paths, uncertainty and any change to the test environment.
+Share the target and hash or revision, existing evidence, deciding question, expectations, permitted actions, output location and limits. Assign each live run once. Reviewers can assess different outcomes from the same capture. Explain when a different setup is needed. Keep the verdict independent and return evidence, findings, gaps and environment changes.
 
 Keep one owner per mutable environment. Coordinate the editor, global cursor, touch injection, capture tools and profiler. Verify window ownership immediately before each contact. Stop input if another window covers the target. Capture and profiling can disturb each other. Avoid multiple clients for performance conclusions. Keep reports separate until the lead reconciles them.
 

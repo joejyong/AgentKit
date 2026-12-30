@@ -12,7 +12,7 @@ Start from the developer’s question or a specific observation. Select the revi
 
 If both are requested, share the inventory and separate findings by target. For a narrow question run only the relevant checks. Do not turn a review into a refactor or an installation.
 
-Use the [testing standard](../../Core/Testing.md) and [Unreal testing](../../Modules/Unreal/Testing.md). Inspect the original failure or passing baseline, the unchanged rerun and the test diff. Verify user approval for corrections. Check actual outcomes independently. Leave creative and full experience acceptance to the user.
+Apply the [testing standard](../../Core/Testing.md) and [Unreal testing](../../Modules/Unreal/Testing.md). Inspect the original failure or baseline, unchanged rerun, test diff and approval for corrections. Leave creative and full experience acceptance to the user.
 
 Start [unattended replay](../../Modules/Unreal/Testing.md#unattended-replay) offscreen. Keep simulated input, foreground QA and human touchscreen evidence separate. Report unavailable checks and continue.
 
@@ -24,7 +24,7 @@ When the project is available, use `kit.py capabilities show` to read its [Capab
 
 For any Unreal MCP addition, change, rename, removal or schema change, check the owner's version update, `kit.py capabilities refresh` record and index revision. Run `kit.py capabilities check` to verify freshness. Report a missing or stale index without changing the reviewed project.
 
-Use the [brief and paths](../../Modules/Unreal/Paths.md) to choose observable checkpoints. A golden path covers the full intended experience. Focused paths isolate individual questions. Smoke test the verified project runner or manual procedure before the full run. Keep evidence compact and request traces only for a defined investigation.
+Choose checkpoints from the [brief and paths](../../Modules/Unreal/Paths.md), then [review developer evidence](../../Modules/Unreal/Testing.md#review-developer-evidence) before launching tests. For a full Build Review, exercise the golden path and recovery yourself. Give a reason for each additional replay. Share the same evidence across review disciplines.
 
 Respect the [requested team size](../../Core/Delegation.md#team-size-and-ownership). Use the [review disciplines](references/team.md) for solo checks or an authorised team. The lead controls the editor and live input, isolates timing runs and verifies material findings. A builder using this skill still reports a self-check.
 
