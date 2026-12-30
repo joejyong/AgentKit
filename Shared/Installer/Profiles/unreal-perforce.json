@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "project": "New project",
+  "prefix": "",
+  "sourceControl": "perforce",
+  "depot": "",
+  "startup": "ask",
+  "beforeSubmit": "manual",
+  "rules": {
+    "decisions": "required",
+    "handoff": "required",
+    "search": "recommended",
+    "writing": "recommended",
+    "specifications": "recommended",
+    "obsidian": "recommended",
+    "unreal": "required",
+    "architecture": "recommended",
+    "naming": "required",
+    "cpp": "required",
+    "handovers": "required",
+    "inbox": "required",
+    "description": "required",
+    "review": "required"
+  },
+  "localRules": []
+}

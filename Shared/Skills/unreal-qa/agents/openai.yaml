@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unreal QA"
+  short_description: "Build Review and Project Review for Unreal"
+  default_prompt: "Use $unreal-qa to review this Unreal build or project and show me the evidence and remaining risks."
