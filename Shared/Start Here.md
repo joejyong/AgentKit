@@ -20,6 +20,8 @@ Follow the required [testing standard](Core/Testing.md). Run a failing test befo
 
 Run `rules` to see which workflows and guides apply. Follow the printed paths for this edition. A review alone does not grant permission to edit the project or create a build.
 
+Use [desktop access](Core/Testing.md#desktop-access) for automated tests. Default to Present and offscreen replay. An explicit Away instruction applies to one run. Defer blocked foreground checks and continue other work.
+
 ## Look up the right record
 
 Open a named document directly. For a system question follow [directory](../Documentation/ADRs/README.md) → topic → scoped ADR → the precise detail. For progress follow [one current row](../Documentation/AgentHandover.md). Flag related [open questions](../Documentation/ADRs/Open.md). Use [the context guide](Core/Context.md) for evidence and search boundaries. A recent file, a proposed answer or an inbox message cannot approve a change.
