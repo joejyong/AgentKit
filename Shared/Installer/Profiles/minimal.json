@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "project": "New project",
+  "prefix": "",
+  "sourceControl": "none",
+  "depot": "",
+  "startup": "manual",
+  "beforeSubmit": "manual",
+  "rules": {
+    "decisions": "required",
+    "handoff": "required",
+    "search": "recommended",
+    "writing": "recommended",
+    "specifications": "off",
+    "obsidian": "off",
+    "cpp": "off",
+    "handovers": "off",
+    "inbox": "off",
+    "description": "off",
+    "review": "required"
+  },
+  "localRules": []
+}

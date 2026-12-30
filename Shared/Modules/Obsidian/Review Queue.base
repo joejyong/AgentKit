@@ -1,0 +1,18 @@
+filters:
+  and:
+    - file.ext == "md"
+    - sensitivity != "private"
+    - retrieval != "exclude"
+    - '!file.inFolder("Agentic/Templates")'
+    - retrieval != "archive"
+    - or:
+        - status == "draft"
+        - status == "needs-review"
+views:
+  - type: table
+    name: Review queue
+    order:
+      - file.name
+      - type
+      - status
+      - updated

@@ -1,0 +1,2 @@
+/Shared/** -text !eol whitespace=cr-at-eol
+*.cmd text eol=crlf

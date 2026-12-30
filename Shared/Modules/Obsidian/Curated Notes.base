@@ -1,0 +1,19 @@
+filters:
+  and:
+    - file.ext == "md"
+    - sensitivity != "private"
+    - retrieval != "exclude"
+    - '!file.inFolder("Agentic/Templates")'
+    - or:
+        - retrieval == "core"
+        - retrieval == "normal"
+views:
+  - type: table
+    name: Curated notes
+    order:
+      - file.name
+      - type
+      - status
+      - authority
+      - retrieval
+      - updated

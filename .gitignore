@@ -1,0 +1,12 @@
+/dist/
+/Agent Kit/
+/.codex/
+/.agents/
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+*.zip
+.DS_Store

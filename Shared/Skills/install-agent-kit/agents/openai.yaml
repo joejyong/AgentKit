@@ -1,0 +1,4 @@
+interface:
+  display_name: "Install Agent Kit"
+  short_description: "Set up or update Agent Kit in a project"
+  default_prompt: "Use $install-agent-kit to configure Agent Kit for this project and verify the result."

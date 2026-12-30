@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "project": "New project",
+  "prefix": "",
+  "sourceControl": "git",
+  "depot": "",
+  "startup": "manual",
+  "beforeSubmit": "manual",
+  "rules": {
+    "decisions": "required",
+    "handoff": "required",
+    "search": "recommended",
+    "writing": "recommended",
+    "specifications": "recommended",
+    "obsidian": "recommended",
+    "cpp": "off",
+    "handovers": "recommended",
+    "inbox": "recommended",
+    "description": "off",
+    "review": "required"
+  },
+  "localRules": []
+}
