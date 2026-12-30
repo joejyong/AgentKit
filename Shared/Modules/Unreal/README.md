@@ -4,6 +4,8 @@ Verify the project file, editor connection, active map, asset paths and unsaved 
 
 For project creation, port reservation and local editor configuration see [UE 5.9 setup](Bootstrap.md).
 
+Start with [unattended replay](Testing.md#unattended-replay) for automated tests. Keep the interactive desktop available.
+
 ## Find the installed tools
 
 Start with `kit.py capabilities show` for the project's [Capabilities Index](Capabilities.md) in `Agent Kit/Capabilities.json`. Narrow the query to the feature, provider or target. Follow the linked plugin or project guide to the relevant caller. An optional plugin may supply `Docs/AgentContext/Capabilities.json` and guides under its own root. Reuse the index and the last evidence for that revision. Avoid broad rescans. If an optional plugin is absent or disabled, skip it without retries. Use the host's supported route or record the gap.

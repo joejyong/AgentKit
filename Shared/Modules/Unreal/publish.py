@@ -136,6 +136,71 @@ def install(pub, name, opt):
     print("Installed", target / MANIFEST)
 
 
+def desktop_plan(items, opt):
+    """Infer replay from the actual game flags, including older project wrappers."""
+    flags = [arg.strip().lower() for item in items for arg in item["args"]]
+    paired_test = any(arg.startswith(("-visitrun=", "-automationtests="))
+                      or arg in ("-unattended", "-renderoffscreen", "-runautomationtests")
+                      or (arg.startswith("-execcmds=") and "automation " in arg)
+                      for arg in flags)
+    if opt.foreground and opt.desktop != "away":
+        raise ValueError("A foreground test requires an explicit Away run. Otherwise defer it.")
+    if opt.foreground and "-renderoffscreen" in flags:
+        raise ValueError("Foreground and offscreen requests conflict.")
+    if opt.timeout is not None and not opt.foreground:
+        raise ValueError("--timeout is for supervised foreground tests only.")
+    if not (opt.test or opt.desktop or paired_test):
+        return  # Preserve ordinary interactive launches.
+    if not opt.foreground and any(f in ("-fullscreen", "-windowedfullscreen") for f in flags):
+        raise ValueError("Remove fullscreen flags for offscreen testing.")
+    for item in items:
+        item["desktop"] = opt.desktop or "present"
+        item["display"] = "foreground" if opt.foreground else "offscreen"
+        if opt.foreground:
+            item["timeoutSeconds"] = opt.timeout if opt.timeout is not None else 300
+        elif not any(arg.lower() == "-renderoffscreen" for arg in item["args"]):
+            item["args"] = [*item["args"], "-RenderOffscreen"]
+
+
+def last_input():
+    """Read only the Windows session input timestamp. Never inspect typed keys."""
+    if os.name != "nt":
+        guard.blocked("foreground input guard unavailable outside Windows")
+    import ctypes
+    from ctypes import wintypes
+
+    class LastInputInfo(ctypes.Structure):
+        _fields_ = [("cbSize", wintypes.UINT), ("dwTime", wintypes.DWORD)]
+
+    info = LastInputInfo()
+    info.cbSize = ctypes.sizeof(info)
+    if not ctypes.windll.user32.GetLastInputInfo(ctypes.byref(info)):
+        guard.blocked("foreground input guard unavailable")
+    return info.dwTime
+
+
+def check_desktop(stamp, deadline):
+    if last_input() != stamp:
+        guard.blocked("session input detected, stopping this test and returning to Present")
+    if time.monotonic() >= deadline:
+        guard.blocked("foreground test timeout")
+
+
+def wait_foreground(processes, stamp, deadline, seconds, *, startup=False):
+    # Keep the launcher attached so returning input also ends a test after preflight.
+    for _ in range(seconds * 10):
+        check_desktop(stamp, deadline)
+        if not startup:
+            results = [proc.poll() for proc in processes]
+            if any(code not in (None, 0) for code in results):
+                guard.blocked("foreground test exited unsuccessfully")
+            if None not in results:
+                return
+        time.sleep(0.1)
+    if not startup:
+        guard.blocked("foreground test timeout")
+
+
 def plans(pub, name, opt):
     slots = ["current", "compare"] if opt.both else ["current"]
     if not opt.both and (opt.compare_require or opt.compare_arg):
@@ -162,6 +227,8 @@ def plans(pub, name, opt):
                            requirements=req, args=args))
     if opt.both and result[0]["id"] == result[1]["id"]:
         guard.blocked("select different builds for comparison")
+    if opt.action == "launch":
+        desktop_plan(result, opt)
     return result
 
 
@@ -218,8 +285,14 @@ def launch(pub, name, opt):
         print(json.dumps(checks, indent=2))
         return
     processes = []
+    if opt.foreground:
+        stamp = last_input()
+        limit = items[0]["timeoutSeconds"]
+        deadline = time.monotonic() + limit
     try:
         for item in items:
+            if opt.foreground:
+                check_desktop(stamp, deadline)
             work = Path(item["log"]).parent
             Path(item["userDir"]).mkdir(parents=True, exist_ok=False)
             command = [item["exe"], "-UserDir=" + item["userDir"], "-abslog=" + item["log"],
@@ -229,7 +302,10 @@ def launch(pub, name, opt):
             item["pid"] = proc.pid
             item["checks"] = []
             (work/"Launch.json").write_bytes(encode(item))
-        time.sleep(opt.wait)
+        if opt.foreground:
+            wait_foreground(processes, stamp, deadline, opt.wait, startup=True)
+        else:
+            time.sleep(opt.wait)
         for _ in range(2):
             state = guard.snapshot(inbound=inbound)
             for item, proc in zip(items, processes):
@@ -237,6 +313,8 @@ def launch(pub, name, opt):
                     guard.blocked(f"process exited before validation: {proc.pid}")
                 item["checks"].append(check(item, state, proc.pid))
                 (Path(item["log"]).parent/"Launch.json").write_bytes(encode(item))
+        if opt.foreground:
+            wait_foreground(processes, stamp, deadline, limit - opt.wait)
     except BaseException:
         for proc in processes:
             if proc.poll() is None:
@@ -278,9 +356,18 @@ def run(root, project, args):
                 sub.add_argument(key, action="append", default=[])
             if name == "launch":
                 sub.add_argument("--wait", type=int, choices=range(1, 121), default=5, metavar="SECONDS")
+                sub.add_argument("--test", action="store_true", help="Run an automated test offscreen")
+                sub.add_argument("--desktop", choices=("present", "away"),
+                                 help="Test on a shared desktop (default) or one explicitly assigned to this run")
+                sub.add_argument("--foreground", action="store_true",
+                                 help="Supervise a visible test in Away mode until exit, input or timeout")
+                sub.add_argument("--timeout", type=int, choices=range(1, 86401), metavar="SECONDS",
+                                 help="Foreground test deadline including startup (default 300 seconds)")
             else:
                 sub.add_argument("--pid", type=int)
     opt = cli.parse_args(args)
+    if opt.action == "launch" and opt.foreground and opt.timeout is not None and opt.timeout <= opt.wait:
+        cli.error("foreground --timeout must exceed the startup --wait")
     descriptor = unpack(read(project), project)
     if descriptor.get("FileVersion") != 3 or descriptor.get("EngineAssociation") != "5.9":
         raise ValueError("This workflow expects a UE 5.9 project.")

@@ -80,6 +80,8 @@ def instructions(c, level):
                        "Skills/unreal-qa/SKILL.md for review. Read Modules/Unreal/README.md for setup. Verify the actual editor and runtime separately.")
         actions.append("- Use focused Unreal checks during development. Run full automation and validate "
                        "the package at milestones and for QA releases. (Modules/Unreal/Testing.md)")
+        actions.append("- Prefer offscreen deterministic replay. Separate foreground QA and human touchscreen "
+                       "checks. (Modules/Unreal/Testing.md#unattended-replay)")
         actions.append("- Win64 packaging or packaged QA only: use Publish/Windows, keep comparisons in "
                        "Publish/Compare/Windows and preflight listeners. (Modules/Unreal/Publish.md)")
     return actions

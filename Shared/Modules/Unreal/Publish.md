@@ -53,6 +53,25 @@ Use the actual source CL or Git revision and a new build ID each time. Verify th
 
 The tool hashes the tree, prepares a complete copy and preserves the prior slot at `Publish/History/<id>/Windows` before switching. It refuses unmanaged, modified or running slots. Keep other approved baselines and external evidence separately. Close programs using the package. Investigate any changed files or interrupted swap before retrying. No automatic history pruning. A comparison is a replaceable copy of a verified archive. To recover an earlier run, select it with `compare`. Keep the working and comparison configurations consistent across runs.
 
+## Unattended tests
+
+For normal human play, use `publish launch` without test options. For automated launches, select `--test` on the launcher. A replay with `-VisitRun=...`, an unattended launch or a recognised Automation test selects test mode automatically. If either slot runs a test, both render offscreen. Preview the plan before applying. Verify the real resolution and absence of foreground interference on the particular target. A windowed flag or hidden console alone cannot do that.
+
+```powershell
+python -B $kit publish launch --test
+python -B $kit publish launch --test --apply
+```
+
+The offscreen launcher checks startup and returns the PID. Supply the project's own plan, exit and result flags through the runner. Keep the runner responsible for readiness, timeout, cancellation, input cleanup and exit. Where an older wrapper forwards engine arguments directly, pass `--arg=-RenderOffscreen` if needed. A launch alone never counts as a test. See [unattended replay](Testing.md#unattended-replay).
+
+Present is the default, including for a remote user. Do not use a manual launch to bypass it. Continue other work if an offscreen check is blocked. Only with an explicit Away assignment and a need for a visible QA test, use a separate bounded invocation such as the following preview. Add the actual test arguments and `--apply` to run it. Away alone keeps tests offscreen.
+
+```powershell
+python -B $kit publish launch --desktop away --foreground --timeout 180
+```
+
+The launcher stays attached during this visible test. It reads the Windows session's last-input timestamp, not keystrokes or mouse coordinates. A change (including injected desktop input), loss of the check or the deadline stops only the processes started by this command. Use virtual replay, keep the controlling process alive and set any outer timeout beyond this deadline. The check cannot detect activity in another Windows session. Never grant Away from inactivity. On return to Present do not relaunch foreground tests without a new assignment. Keep physical touchscreen acceptance with a human.
+
 ## Launch and verify
 
 ```powershell
