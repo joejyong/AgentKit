@@ -1,5 +1,7 @@
 # From first conversation to candidate
 
+Before suggesting a framework, [check relevant installed plugins and their Agent Context guidance where provided](../../../Modules/Unreal/README.md#reuse-installed-frameworks). Carry the verified UI and input defaults into the brief. Identify supported customisation and any missing behaviour. Skip this check if there is no project yet and revisit it after setup.
+
 Recover the developer's intent from their notes, approved design, assets and existing decisions. Ask only for what changes the next step. A useful question might be “The preview lets people try two colours. Should Home clear the selection for the next person?”
 
 ## Six briefing questions

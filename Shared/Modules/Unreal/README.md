@@ -4,9 +4,15 @@ Verify the project file, editor connection, active map, asset paths and unsaved 
 
 For project creation, port reservation and local editor configuration see [UE 5.9 setup](Bootstrap.md).
 
+## Reuse installed frameworks
+
+Before recommending an architecture or implementing a capability, check relevant enabled local plugins and read their Agent Context guidance where provided. Start with `kit.py capabilities show plugin:Name`. Look beside the plugin descriptor in `Plugins/<PluginName>/AgentContext/` or the older `Docs/AgentContext/`. Skip missing guidance. Trace a real caller and prefer existing functionality where it fits. Explain the specific gap before proposing a replacement.
+
+For UI, follow the plugin's UI guide through the configured GameMode, controller, HUD, root and actual input routes. Identify what a project can customise. Check viewport routing, focus, capture and release. Test the cold first click or tap without a warm-up, drag over a selectable object, release, use Back and immediately reselect. Keep physical mouse, simulated touch and touchscreen results separate. A dependency or a passing simulation alone cannot prove device behaviour.
+
 ## Find the installed tools
 
-Start with `kit.py capabilities show` for the project's [Capabilities Index](Capabilities.md) in `Agent Kit/Capabilities.json`. Narrow the query to the feature, provider or target. Follow the linked plugin or project guide to the relevant caller. An optional plugin may supply `Docs/AgentContext/Capabilities.json` and guides under its own root. Reuse the index and the last evidence for that revision. Avoid broad rescans. If an optional plugin is absent or disabled, skip it without retries. Use the host's supported route or record the gap.
+Start with `kit.py capabilities show` for the project's [Capabilities Index](Capabilities.md) in `Agent Kit/Capabilities.json`. Narrow the query to the feature, provider or target. Follow the linked plugin or project guide to the relevant caller. An optional plugin may supply `AgentContext/Capabilities.json` and guides under its own root. Reuse the index and the last evidence for that revision. Avoid broad rescans. If an optional plugin is absent or disabled, skip it without retries. Use the host's supported route or record the gap.
 
 For any Unreal MCP addition, change, rename, removal or schema change, update the owning declaration, version, guidance and tests in the same change. Include schema sources among the provider's tracked inputs. Run `kit.py capabilities refresh`, then `kit.py capabilities check` and record the resulting index revision alongside the change. Review additions and removals against the intended tools. If the index is missing or stale during a read-only review, report that gap and leave the refresh to an authorised change.
 

@@ -269,16 +269,23 @@ class _Inventory:
         return sorted(set(paths))
 
     def docs(self, folder, provider, targets, modules):
-        manifest = self.locate(folder, MANIFEST)
+        plugin = provider["state"] != "project"
+        locations = ("AgentContext", "Docs/AgentContext") if plugin else ("Docs/AgentContext",)
+        manifests = [path for location in locations
+                     if (path := self.locate(folder, f"{location}/Capabilities.json"))]
+        if len(manifests) > 1:
+            raise ValueError("Keep one Capabilities.json per plugin. Check AgentContext and Docs/AgentContext.")
+        manifest = manifests[0] if manifests else None
         if not manifest:
             names = ["README.md", "Docs/README.md", "Docs/AgentContext.md",
                      "Documentation/README.md"]
-            if provider["state"] != "project":
+            if plugin:
                 names.extend(("AGENTS.md", "Tools/MCP/README.md"))
-            context = self.locate(folder, "Docs/AgentContext", directory=True)
-            if context:
-                names.extend(f"Docs/AgentContext/{p.name}" for p in _children(context, self.children)
-                             if p.suffix.lower() == ".md" and not p.name.startswith("."))
+            for location in locations:
+                context = self.locate(folder, location, directory=True)
+                if context:
+                    names.extend(f"{location}/{p.name}" for p in _children(context, self.children)
+                                 if p.suffix.lower() == ".md" and not p.name.startswith("."))
             provider["guides"] = self.files(folder, [n for n in names if self.locate(folder, n)], True)
             return
         provider["manifest"] = self.rel(manifest)

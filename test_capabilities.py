@@ -486,5 +486,26 @@ class Capabilities(unittest.TestCase):
             self.index.chmod(mode)
 
 
+    def test_plugin_agent_context(self):
+        put(self.descriptor, {"EnabledByDefault": True})
+        put(self.root / "Docs/AgentContext/README.md", "Project")
+        ui = put(self.plugin / "AgentContext/UI.md", "Widget contract")
+        self.cli("refresh")
+        self.assertIn("Plugins/Tools/World/AgentContext/UI.md", self.cli("show", "guide"))
+        self.assertIn("Docs/AgentContext/README.md", self.cli("show", "guide"))
+        put(self.plugin / "AgentContext/Capabilities.json",
+            {"schema": 1, "version": "2.0", "guides": ["AgentContext/UI.md"]})
+        self.cli("check", status=1)
+        self.cli("refresh")
+        self.assertEqual(cap.plugin_documents(self.descriptor),
+                         ["AgentContext/Capabilities.json", "AgentContext/UI.md"])
+        put(ui, "Changed contract")
+        self.cli("check", status=1)
+        put(self.manifest, {"schema": 1})
+        self.cli("refresh", status=2)
+        put(self.project, {"Plugins": [{"Name": "World", "Enabled": False}]})
+        self.cli("refresh")
+        self.assertNotIn("UI.md", self.cli("show", "guide"))
+
 if __name__ == "__main__":
     unittest.main()
