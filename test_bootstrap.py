@@ -568,5 +568,22 @@ class Bootstrap(unittest.TestCase):
         self.assertEqual(len(set(saved.values())), 4)
 
 
+    def test_plugin_agent_context(self):
+        extra = "Source/ThirdParty/Example/Win64/Loader.dll"
+        data = put(self.plugin / extra, b"fixture")
+        relative = "AgentContext/Install.json"
+        manifest = put(self.plugin / relative, {"schema": 1, "plugin": "Extension",
+            "files": {extra: hashlib.sha256(data.read_bytes()).hexdigest()}})
+        put(self.plugin / "AgentContext/UI.md", b"UI guide")
+        put(self.plugin / "AgentContext/Capabilities.json", {"schema": 1, "guides": ["AgentContext/UI.md"]})
+        self.refused("--plugin", self.plugin)
+        self.assertIn("Install.json", self.invoke("--plugin", manifest))
+        self.invoke("--plugin", manifest, write=True)
+        for path in (extra, relative, "AgentContext/UI.md", "AgentContext/Capabilities.json"):
+            self.assertEqual((self.target / "Plugins/Extension" / path).read_bytes(), (self.plugin / path).read_bytes())
+        self.assertEqual(self.preview("--plugin", manifest).files, {})
+        put(data, b"changed")
+        self.refused("--plugin", manifest, message="SHA-256")
+
 if __name__ == "__main__":
     unittest.main()

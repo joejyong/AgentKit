@@ -46,7 +46,7 @@ Matching entries stay intact. Setup stops on conflicting settings, malformed fil
 
 Repeat `--plugin` for each approved folder or descriptor. Review the plugin source, build scripts, instructions and dependencies first. Setup copies files without running the plugin. A later build or editor launch can run its code. Include required dependencies explicitly.
 
-Each selection must contain one top-level descriptor and source build rules for each declared module. Setup adds a project reference and copies the descriptor, Source, Content, Config, Resources and Shaders into `Plugins/<name>`. It also retains public entry guides, the optional `Docs/AgentContext/Capabilities.json` and its declared guides and inputs. Additional inputs must be supported documentation or data files, or already included source files. Missing or unsafe declared paths stop setup.
+Each selection must contain one top-level descriptor and source build rules for each declared module. Setup adds a project reference and copies the descriptor, Source, Content, Config, Resources and Shaders into `Plugins/<name>`. It also retains public entry guides, the optional `AgentContext/Capabilities.json` (or the older `Docs/AgentContext/Capabilities.json`) and its declared guides and inputs. Additional inputs must be supported documentation or data files, or already included source files. Missing or unsafe declared paths stop setup.
 
 Setup skips hidden items, generated folders and caches. It refuses links, nested descriptors, binary-only plugins, duplicate selections and differing installed copies. A matching installed copy is reused. Select an existing project's own descriptor to enable an already installed source plugin in place.
 
@@ -54,10 +54,10 @@ Each new plugin gets one preview line with its descriptor, source, file count an
 
 ### Include reviewed extras
 
-When a source plugin needs a specific vendor DLL, host source or extra documentation, review the provider's `Docs/AgentContext/Install.json` and the listed files. Pass that exact manifest in place of the folder or descriptor. Selecting a folder never opts into its manifest.
+When a source plugin needs a specific vendor DLL, host source or extra documentation, review the provider's `AgentContext/Install.json` (older plugins may use `Docs/AgentContext/Install.json`) and the listed files. Pass that exact manifest in place of the folder or descriptor. Selecting a folder never opts into its manifest.
 
 ```powershell
-python -B $kit unreal $target --plugin "D:\Approved\ExampleTools\Docs\AgentContext\Install.json"
+python -B $kit unreal $target --plugin "D:\Approved\ExampleTools\AgentContext\Install.json"
 ```
 
 Use schema 1 and the descriptor name without `.uplugin`. Replace each example value with the actual lowercase SHA-256 of the file's raw bytes. On Windows, use `(Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash.ToLowerInvariant()`. Review the origin of each file independently. The digest only checks that the file still matches the reviewed copy.

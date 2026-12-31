@@ -29,6 +29,7 @@ SERVER = "unreal-mcp"
 CLIENT = ".codex/config.toml"
 SETTINGS = "Config/DefaultEditorPerProjectUserSettings.ini"
 INSTALL = "Docs/AgentContext/Install.json"
+PLUGIN_INSTALLS = (INSTALL, "AgentContext/Install.json")
 PUBLIC_TEXT = {".md", ".markdown", ".txt", ".rst"}
 PAYLOAD = {"Source", "Config", "Content", "Resources", "Shaders"}
 SKIP = {"binaries", "intermediate", "saved", "deriveddatacache", "__pycache__", "node_modules"}
@@ -383,21 +384,21 @@ def extra_path(folder, rel):
     return path
 
 
-def approved_files(folder, name):
-    manifest = local(folder / INSTALL)
+def approved_files(folder, name, pinned):
+    manifest = local(folder / pinned)
     if not manifest.is_file() or manifest.stat().st_size > 1024 * 1024:
         raise ValueError(f"Missing or oversized plugin manifest: {manifest}")
     if any(path.name.startswith(".") or getattr(path.lstat(), "st_file_attributes", 0) & 0x2
            for path in (folder, manifest.parent.parent, manifest.parent, manifest)):
-        raise ValueError(f"Hidden file or folder in selected {INSTALL}.")
+        raise ValueError(f"Hidden file or folder in selected {pinned}.")
     raw = manifest.read_bytes()
     doc = unpack(raw, manifest)
     files = doc.get("files")
     if (set(doc) != {"schema", "plugin", "files"} or type(doc["schema"]) is not int or doc["schema"] != 1
             or doc["plugin"] != name or not isinstance(files, dict) or not 1 <= len(files) <= 512
             or len({k.casefold() for k in files}) != len(files)):
-        raise ValueError(f"Expected schema 1, plugin {name} and 1 to 512 unique files in {INSTALL}.")
-    verified = {INSTALL: hashlib.sha256(raw).digest()}
+        raise ValueError(f"Expected schema 1, plugin {name} and 1 to 512 unique files in {pinned}.")
+    verified = {pinned: hashlib.sha256(raw).digest()}
     for rel, value in files.items():
         path = extra_path(folder, rel)
         if not isinstance(value, str) or not re.fullmatch("[a-f0-9]{64}", value) or digest(path).hex() != value:
@@ -430,7 +431,7 @@ def selected_files(folder, pinned):
             or name.casefold() in {item.casefold() for item in PLUGINS}):
         raise ValueError(f"Unsupported local plugin: {descriptor}")
     payload = {descriptor.name: descriptor}
-    verified = approved_files(folder, name) if pinned else {}
+    verified = approved_files(folder, name, pinned) if pinned else {}
     payload.update({rel: folder / rel for rel in verified})
 
     def collect(directory):
@@ -458,7 +459,7 @@ def selected_files(folder, pinned):
         if rel in payload:
             continue
         path = local(folder / rel)
-        if (rel.casefold() == INSTALL.casefold()
+        if (rel.casefold() in {item.casefold() for item in PLUGIN_INSTALLS}
                 or path.suffix.casefold() not in {".md", ".markdown", ".txt", ".json", ".yaml", ".yml", ".xml", ".csv"}
                 or PRIVATE.search(rel) or PERSONAL.search(rel)
                 or any(p.casefold() in EXCLUDED for p in Path(rel).parts)):
@@ -503,10 +504,11 @@ def plugins(root, sources, changes):
         raise ValueError("Project plugin shadows a required engine plugin. Review it before setup.")
     for src in sources:
         src = local(src)
-        pinned = src.is_file() and src.parts[-3:] == Path(INSTALL).parts
+        pinned = next((rel for rel in PLUGIN_INSTALLS
+                       if src.is_file() and src.parts[-len(Path(rel).parts):] == Path(rel).parts), None)
         if not src.is_dir() and (not src.is_file() or (not pinned and src.suffix.casefold() != ".uplugin")):
-            raise ValueError(f"Use --plugin with a folder, its .uplugin descriptor or its {INSTALL}.")
-        folder = src.parents[2] if pinned else src if src.is_dir() else src.parent
+            raise ValueError(f"Use --plugin with a folder, its .uplugin descriptor or its AgentContext/Install.json (also supports {INSTALL}).")
+        folder = src.parents[len(Path(pinned).parts) - 1] if pinned else src if src.is_dir() else src.parent
         name, payload, verified = selected_files(folder, pinned)
         if name.casefold() in {x.casefold() for x in names}:
             raise ValueError(f"Duplicate --plugin selection: {name}")
@@ -518,7 +520,7 @@ def plugins(root, sources, changes):
         if matches and matches[0].parent == folder:
             continue
         if target.exists():
-            if pinned and read(target / INSTALL) != read(folder / INSTALL):
+            if pinned and read(target / pinned) != read(folder / pinned):
                 raise ValueError(f"Existing plugin manifest differs. Preserve and review {target}.")
             _, current, _ = selected_files(target, pinned)
             if current.keys() != payload.keys() or any(digest(f) != digest(current[k]) for k, f in payload.items()):
@@ -793,7 +795,7 @@ def arguments(args):
     selection.add_argument("--project", help="Choose one .uproject filename in the target")
     parser.add_argument("--engine", type=Path, help="UE 5.9 installation root or Engine directory")
     parser.add_argument("--plugin", type=Path, action="append", default=[],
-                        help=f"Approved folder, .uplugin or explicit {INSTALL}")
+                        help=f"Approved folder, .uplugin or explicit AgentContext/Install.json (also supports {INSTALL})")
     parser.add_argument("--port", type=int, help="Pin a free local port, 1024 to 65535")
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("target", type=Path)
@@ -884,8 +886,9 @@ def report(plan, changes, registry):
         for rel in sorted(paths):
             combined.update(rel.encode("utf-8") + b"\0" + plan.fingerprints[root / rel][1])
         descriptor = next(rel for rel in paths if rel.lower().endswith(".uplugin"))
-        selected = f"Plugins/{name}/{INSTALL}"
-        source = plan.files[root / (selected if selected in paths else descriptor)]
+        manifests = (f"Plugins/{name}/{rel}" for rel in PLUGIN_INSTALLS)
+        selected = next((rel for rel in manifests if rel in paths), descriptor)
+        source = plan.files[root / selected]
         count = "1 file" if len(paths) == 1 else f"{len(paths)} files"
         print("ADD", descriptor, "|", count, "| SHA-256", combined.hexdigest(), "| from", source)
     print("RESERVE" if registry in changes else "REUSE", plan.port, "in", registry)

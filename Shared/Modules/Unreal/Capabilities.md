@@ -23,7 +23,9 @@ An enabled descriptor records configuration. A plugin marked *declared only* has
 
 ## Declare a project's or plugin's tools
 
-Place `Docs/AgentContext/Capabilities.json` beside the provider's `Source` tree, relative to the directory containing its `.uproject` or `.uplugin`. Update the manifest and usage guide whenever you add, change or remove an MCP tool. Name the exposed tools. In the guide, describe their inputs, effects, permissions and one safe way to check the result.
+For a local plugin use `AgentContext/Capabilities.json` beside its `.uplugin`. Projects keep `Docs/AgentContext/Capabilities.json` beside the `.uproject`. Older plugins can still use that project layout. A plugin with two manifests must resolve the duplicate before indexing. Keep guide paths relative to the descriptor, including `AgentContext/UI.md` when provided. Update the manifest and usage guide whenever you add, change or remove an MCP tool. Name the exposed tools. In the guide, describe their inputs, effects, permissions and one safe way to check the result.
+
+This example keeps the older World plugin guide location. For a new plugin, use `"guides": ["AgentContext/README.md", "AgentContext/UI.md"]` when those two guides exist.
 
 ```json
 {
@@ -46,7 +48,7 @@ Place `Docs/AgentContext/Capabilities.json` beside the provider's `Source` tree,
 - `schema` must be the integer 1. All other top-level fields are optional. Use `version` for the manifest version. List extra schema, configuration or tool files in `inputs` when changes to them affect the contract.
 - Each toolset needs a unique `name` within its `target`, either `editor` or `runtime`. An optional `module` must match the descriptor. An editor module cannot supply a runtime toolset. Omit `tools` if only the toolset name is known. Use up to 128 ASCII letters, digits, underscores, dots, colons or hyphens for names. Start with a letter, digit or underscore.
 - Give existing provider-relative file paths using forward slashes. Guides may be Markdown or plain text (`.md`, `.markdown`, `.txt`). Avoid hidden files, generated output and other providers. Absolute paths, traversal, links and junctions are refused. Unknown manifest fields, duplicate names and missing declared files stop refresh. Fix the source and retry.
-- Without a manifest, the index links available `README.md`, `Docs/README.md`, `Docs/AgentContext.md`, `Documentation/README.md` and Markdown files directly in `Docs/AgentContext`. Plugins can also supply `AGENTS.md` and `Tools/MCP/README.md`. The scanner never executes a file, follows Markdown links, copies guide text into the index or contacts an editor.
+- Without a manifest, the index links available `README.md`, `Docs/README.md`, `Docs/AgentContext.md`, `Documentation/README.md` and Markdown files directly in `Docs/AgentContext`. Without a manifest, plugins can also supply Markdown directly in `AgentContext`, `AGENTS.md` and `Tools/MCP/README.md`. The scanner never executes a file, follows Markdown links, copies guide text into the index or contacts an editor.
 
 ## Check freshness
 
