@@ -6,7 +6,7 @@ Choose the expected outcome from the delivery class. A prototype should answer i
 
 Apply [Unreal testing](../../../Modules/Unreal/Testing.md). Identify the exact build, hash, extracted root, source, platform, flags, device, applicable rules and rubric. Record the comparison target and intentional differences. Preserve the original and use a separate profile with approved inputs.
 
-Derive checkpoints from the [brief and paths](../../../Modules/Unreal/Paths.md), then [review developer evidence](../../../Modules/Unreal/Testing.md#review-developer-evidence). At milestones and QA releases, verify the full automation report against the exact revision and validate the supplied package. Check every agreed outcome. Reuse matching evidence instead of repeating the suite.
+Derive checkpoints from the [brief and paths](../../../Modules/Unreal/Paths.md), then [review developer evidence](../../../Modules/Unreal/Testing.md#review-developer-evidence). At milestones and QA releases, verify the full automation report against the exact revision and validate the supplied package. Check every agreed outcome. Rerun the developer’s [selected suite](../../../Modules/Unreal/Suites.md) independently. Reuse matching evidence for checks outside that selection. Do not invent replacement paths before inspecting the handoff.
 
 Before queuing replays, identify which outcomes already have reliable evidence, which need a new observation and which are blocked. Group cases with the same reason. A stale report, wrong build or missing assertion leaves the affected outcome unverified. For a requested defect retest, reproduce the original case and exercise affected neighbours.
 
@@ -14,7 +14,7 @@ For a full review, [check review controls](../../../Modules/Unreal/Testing.md#ch
 
 ## Reuse a deterministic run
 
-1. For a JSON plan, `kit.py paths <plan>` checks structure offline. It cannot drive the build or judge the experience.
+1. For an optional structural JSON plan, `kit.py paths <plan>` checks structure offline. It cannot drive the build or judge the experience.
 2. Find the existing runner in the project or the [Capabilities Index](../../../Modules/Unreal/Capabilities.md). Verify its documented options and target. Check its detector against a known pass and failure, including missing or stale results. Prefer a single command that runs the selected path from a known start through reset. Record the exact command, working directory, build identity, case ID, input route, fixed data or seed, clean profile, timeouts and output location. If there is no compatible runner, follow the same checkpoints manually. State the limit.
 3. Start with a short smoke check for readiness, first input, visible response and capture. Use a fixed deadline. Stop dependent cases on a setup, identity or evidence failure. A smoke pass covers only what it exercised.
 4. In a full review, run the golden path on one client through reset and fresh entry. Include the smoke steps where possible. Start extra cases from the relevant state. For example, observe idle recovery once and check matching logs for other screens. Repeat a long wait only for a distinct risk, missing proof or required independent check. Keep the agreed timing.

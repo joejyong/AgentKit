@@ -1,0 +1,130 @@
+"""Preview a review stage or run an explicitly installed local Agent QA adapter."""
+import argparse
+import contextlib
+import io
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+
+from bootstrap import approved_files, engine_root, local, read, unpack
+
+LEVELS = ("development", "first-playable", "feature-complete", "production")
+TOOLS = {"Tools/agentqa.py", "Tools/qa_suite.py", "Tools/encode.py", "Tools/schemas.json"}
+FLAGS = ["-AgentQA", "-RenderOffscreen", "-nosound", "-unattended", "-nop4", "-NoHMD",
+         "-NoLiveCoding", "-NoPipInstall", "-NoRestoreOpenAssetTabs", "-NoAutoReimport",
+         "-NoThrottle", "-nosplash", "-NoJourneyPipelineApi", "-ngxdisable", "-slno"]
+
+
+def provider(root, project):
+    descriptor = unpack(read(project), project)
+    selected = [p for p in descriptor.get("Plugins", []) if p.get("Name") == "AgentQA"]
+    folder = local(root / "Plugins/AgentQA")
+    entry = local(folder / "AgentQA.uplugin")
+    if not selected or selected[0].get("Enabled") is not True or not entry.is_file():
+        return None
+    if unpack(read(entry), entry).get("VersionName") != "1.1.0":
+        return None
+    manifest = "AgentContext/Install.json"
+    if not local(folder / manifest).is_file():
+        return None
+    pins = approved_files(folder, "AgentQA", manifest)
+    if not TOOLS.issubset(pins):
+        raise ValueError("Missing Agent QA helper pins. Reinstall the reviewed provider.")
+    return folder / "Tools/agentqa.py"
+
+
+def active_session(proc):
+    pid = proc.pid
+    root = local(Path(tempfile.gettempdir()).resolve() / "AgentQA" / str(pid))
+    limit = time.monotonic() + 120
+    while time.monotonic() < limit:
+        if proc.poll() is not None:
+            raise ValueError("Agent QA host exited before readiness.")
+        files = list(root.glob("*/ready.json"))
+        if files:
+            if len(files) != 1:
+                raise ValueError("Ambiguous PID. Use a fresh process.")
+            return local(files[0]).parent
+        time.sleep(0.2)
+    raise ValueError("No offscreen Agent QA session. Check the host binding and startup map.")
+
+
+def run(root, project, args):
+    cli = argparse.ArgumentParser(prog="kit.py qa", description=__doc__, allow_abbrev=False)
+    cli.add_argument("suite", choices=LEVELS)
+    cli.add_argument("--focus", help="one development path ID")
+    cli.add_argument("--role", choices=("developer", "qa"), default="developer")
+    cli.add_argument("--mode", choices=("Game", "PIE"), default="Game")
+    cli.add_argument("--pid", type=int, help="use an existing opted-in process")
+    cli.add_argument("--engine", type=Path, help="UE 5.9 root for PIE")
+    cli.add_argument("--handover", type=Path, help="developer report to match before independent replay")
+    cli.add_argument("--capture", action=argparse.BooleanOptionalAction)
+    cli.add_argument("--apply", action="store_true", help="run the reviewed plugin adapter and selected suite")
+    opt = cli.parse_args(args)
+    adapter = provider(root, project)
+    plan = local(root / "QA/Paths.json")
+    if not adapter or not plan.is_file():
+        print("Agent QA unavailable or no QA/Paths.json. Use the existing runner or manual paths "
+              "in the handoff. No visits ran.")
+        return 2 if opt.apply else 0
+    if (opt.suite == "development") != bool(opt.focus):
+        raise ValueError("Use --focus only for development and specify a path ID.")
+    if opt.handover and opt.role != "qa":
+        raise ValueError("Use --role qa to match a handover.")
+    if not opt.apply:
+        print(f"Preview only. {project.stem} {opt.mode} {opt.suite} ({opt.role}) | {plan} | {adapter}")
+        return 0
+    options = ["--suite", opt.suite, "--role", opt.role]
+    if opt.focus:
+        options.extend(["--focus", opt.focus])
+    if opt.capture is not None:
+        options.append("--capture" if opt.capture else "--no-capture")
+    if opt.handover:
+        options.extend(["--handover", str(local(opt.handover.resolve(strict=True)))])
+    def invoke(pid, check=False):
+        command = [sys.executable, "-I", "-B", str(adapter), str(pid), project.stem, opt.mode, *options]
+        if check:
+            command.append("--check")
+        return subprocess.run(command, cwd=root, timeout=60 if check else 3700,
+                              stdout=subprocess.PIPE if check else None, check=False).returncode
+    if invoke(0, True):
+        raise ValueError("Check the selected suite and provider before launching.")
+    if opt.pid is not None:
+        return invoke(opt.pid)
+    if sys.platform != "win32":
+        raise ValueError("The installed Agent QA launcher requires Win64.")
+    owned = []
+    session = None
+    try:
+        if opt.mode == "Game":
+            import publish
+            active = local(root / "Publish/Windows/Build.json")
+            if not active.is_file() or unpack(read(active), active).get("configuration") != "Development":
+                raise ValueError("Select the approved Development build in Publish/Windows.")
+            flags = FLAGS + ["-ExecCmds=r.SetRes 1280x720w"]
+            # Reuse the same package verification, offscreen launcher and listener checks.
+            with contextlib.redirect_stdout(io.StringIO()):
+                publish.run(root, project, ["launch", "--test", "--apply", *("--arg=" + f for f in flags)], owned=owned)
+        else:
+            exe = engine_root(opt.engine) / "Binaries/Win64/UnrealEditor.exe"
+            work = local(root / "Saved/AgentQA")
+            work.mkdir(parents=True, exist_ok=True)
+            log = work / ("editor-" + uuid.uuid4().hex + ".log")
+            editor = subprocess.Popen([exe, project, *FLAGS, "-windowed", "-ResX=1280", "-ResY=720",
+                                       "-abslog=" + str(log)], cwd=root, creationflags=subprocess.CREATE_NO_WINDOW)
+            owned.append(editor)
+        session = active_session(owned[0])
+        return invoke(owned[0].pid)
+    finally:
+        if session is not None:
+            local(session / "exit").touch()
+        for child in owned:
+            try:
+                child.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                child.terminate()
+                child.wait(timeout=15)
+                raise ValueError("Offscreen host did not exit cleanly.") from None

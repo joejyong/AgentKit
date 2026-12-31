@@ -6,7 +6,7 @@ from pathlib import Path
 
 from notes import ID, sections
 
-COMMANDS = ('skills', 'paths', 'standards', 'lint', 'unreal', 'capabilities', 'publish')
+COMMANDS = ('skills', 'paths', 'standards', 'lint', 'unreal', 'capabilities', 'publish', 'qa')
 SETTINGS = {"unrealProject", "detectUnreal", "pausedUnreal"}
 RULES = {
     "unreal": (
@@ -78,8 +78,10 @@ def instructions(c, level):
     if level == "required" and c["rules"]["unreal"] != "off":
         actions.append("- UE 5.9: Use Skills/unreal-dev/SKILL.md for development or "
                        "Skills/unreal-qa/SKILL.md for review. Read Modules/Unreal/README.md for setup. Verify the actual editor and runtime separately.")
-        actions.append("- Use focused Unreal checks during development. Run full automation and validate "
-                       "the package at milestones and for QA releases. (Modules/Unreal/Testing.md)")
+        actions.append("- Use focused Unreal checks during development. Run full automation for the agreed suite "
+                       "and validate its target at milestones. Developers hand over executable paths. QA replays "
+                       "the selected suite independently. Use Agent QA only if available. "
+                       "(Modules/Unreal/Testing.md and Modules/Unreal/Suites.md)")
         actions.append("- Prefer offscreen deterministic replay. Separate foreground QA and human touchscreen "
                        "checks. (Modules/Unreal/Testing.md#unattended-replay)")
         actions.append("- Win64 packaging or packaged QA only: use Publish/Windows, keep comparisons in "
@@ -91,6 +93,7 @@ def verify(shared, c):
     if c["rules"]["unreal"] != "off":
         for path in ("Modules/Unreal/Capabilities.md", "Modules/Unreal/capabilities.py",
                      "Modules/Unreal/Paths.md", "Modules/Unreal/paths.py", "Modules/Unreal/bootstrap.py",
+                     "Modules/Unreal/Suites.md", "Modules/Unreal/qa.py",
                      "Modules/Unreal/engine_discovery.py",
                      "Modules/Unreal/Testing.md", "Modules/Unreal/Publish.md",
                      "Modules/Unreal/publish.py", "Modules/Unreal/package_profile.py",
@@ -243,8 +246,10 @@ def dispatch(shared, cmd, args):
         from paths import run
 
         return run(root, args)
-    if cmd in ("capabilities", "publish"):
-        if cmd == "publish":
+    if cmd in ("capabilities", "publish", "qa"):
+        if cmd == "qa":
+            from qa import run
+        elif cmd == "publish":
             from publish import run
         else:
             from capabilities import run

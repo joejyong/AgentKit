@@ -5,6 +5,8 @@ description: Build Review and Project Review for Unreal. Verify a candidate, com
 
 # Unreal QA
 
+Derive expectations from the brief, check the developer’s path coverage and independently rerun the selected paths on the supplied candidate. Record omissions separately. Do not reauthor equivalent tests. Follow [QA suites](../../Modules/Unreal/Suites.md). Agent QA is optional. Use existing project tools or documented manual paths when it is absent.
+
 Start from the developer’s question or a specific observation. Select the review from its target. No formal command sequence is necessary.
 
 - **Build Review** checks a particular runnable candidate, its visitor experience and delivery. Use [the build checks](references/build.md).
@@ -24,7 +26,7 @@ When the project is available, use `kit.py capabilities show` to read its [Capab
 
 For any Unreal MCP addition, change, rename, removal or schema change, check the owner's version update, `kit.py capabilities refresh` record and index revision. Run `kit.py capabilities check` to verify freshness. Report a missing or stale index without changing the reviewed project.
 
-Choose checkpoints from the [brief and paths](../../Modules/Unreal/Paths.md), then [review developer evidence](../../Modules/Unreal/Testing.md#review-developer-evidence) before launching tests. For a full Build Review, exercise the golden path and recovery yourself. Give a reason for each additional replay. Share the same evidence across review disciplines.
+Choose checkpoints from the [brief and paths](../../Modules/Unreal/Paths.md), then [review developer evidence](../../Modules/Unreal/Testing.md#review-developer-evidence) before launching tests. For a full Build Review, exercise every handed-over path for the agreed stage, including the golden path and recovery. Give a reason for replays beyond that stage. Share the same evidence across review disciplines.
 
 Respect the [requested team size](../../Core/Delegation.md#team-size-and-ownership). Use the [review disciplines](references/team.md) for solo checks or an authorised team. The lead controls the editor and live input, isolates timing runs and verifies material findings. A builder using this skill still reports a self-check.
 

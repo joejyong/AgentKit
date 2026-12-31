@@ -54,6 +54,11 @@ Each new plugin gets one preview line with its descriptor, source, file count an
 
 ### Include reviewed extras
 
+For the optional [Agent QA suites](Suites.md), select the reviewed plugin’s AgentContext/Install.json.
+Only the AgentQA provider can additionally pin Tools/agentqa.py, Tools/qa_suite.py, Tools/encode.py
+and Tools/schemas.json. They are copied without execution. A normal project does not need this
+plugin. An explicit QA run executes the installed adapter, so review its origin and contents first.
+
 When a source plugin needs a specific vendor DLL, host source or extra documentation, review the provider's `AgentContext/Install.json` (older plugins may use `Docs/AgentContext/Install.json`) and the listed files. Pass that exact manifest in place of the folder or descriptor. Selecting a folder never opts into its manifest.
 
 ```powershell

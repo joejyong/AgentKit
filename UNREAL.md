@@ -30,3 +30,5 @@ For C++ work use the [architecture guidance](Shared/Modules/Unreal/Architecture.
 ## Contribute
 
 Read [AGENTS.md](AGENTS.md) before editing. Put changes that also benefit non-engine projects in their own commit. Move that commit to `dev` for testing and promotion through `main`. Never merge a whole engine branch into the shared Kit.
+
+See [QA suites](Shared/Modules/Unreal/Suites.md) for development, first playable, feature complete and production coverage, with or without Agent QA.

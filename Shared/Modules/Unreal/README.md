@@ -20,7 +20,7 @@ A project reference can name a plugin that is missing locally. Check its descrip
 
 ## Brief and verification
 
-Follow [Unreal testing](Testing.md) before implementation. Use focused checks during development. Run full automation and validate the candidate at milestones and for QA releases.
+Follow [Unreal testing](Testing.md) before implementation. Use focused checks during development. At milestones and QA releases, run full automation for the [selected stage](Suites.md) and validate the candidate. Only use the optional Agent QA adapter when the project has it installed and configured.
 
 Keep the [brief, paths and handoff](Paths.md) with the project. Choose the smallest useful smoke test before a full replay. Reuse the project's verified runner or agreed manual steps. `kit.py paths <plan>` checks an optional JSON plan offline.
 

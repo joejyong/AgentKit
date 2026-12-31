@@ -324,9 +324,10 @@ def launch(pub, name, opt):
                 print("Launch aborted:", item["pid"], Path(item["log"]).parent)
         raise
     print(json.dumps(items, indent=2))
+    return processes
 
 
-def run(root, project, args):
+def run(root, project, args, *, owned=None):
     cli = argparse.ArgumentParser(prog="kit.py publish", description=__doc__)
     actions = cli.add_subparsers(dest="action", required=True)
     for name in ("profile", "restore", "promote", "compare", "preflight", "launch"):
@@ -379,7 +380,9 @@ def run(root, project, args):
         elif opt.action in ("promote", "compare"):
             install(pub, project.stem, opt)
         else:
-            launch(pub, project.stem, opt)
+            processes = launch(pub, project.stem, opt)
+            if owned is not None and processes:
+                owned.extend(processes)
 
     if getattr(opt, "apply", False):
         with locked(pub/".publish.json"):

@@ -5,6 +5,8 @@ description: Brief Project, Start Project, Update Project or Refactor Project fo
 
 # Unreal Dev
 
+Declare visitor and reviewer inputs separately. Build runnable paths and visual checkpoints alongside each feature. Run the selected stage and hand over the same definitions and evidence. Follow [QA suites](../../Modules/Unreal/Suites.md). Agent QA is optional. Use existing project tools or documented manual paths when it is absent.
+
 Choose the starting point from the request and the actual workspace. Follow the [current task](../../Core/Work.md#phase-boundaries) in this conversation or a new one. Respect the [requested team size](../../Core/Delegation.md#team-size-and-ownership).
 
 ## Brief Project

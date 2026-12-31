@@ -317,6 +317,8 @@ def project_settings(raw, path, names):
                 raise ValueError(f"Review the existing {name} filters. Allow the local Development Editor only.")
             continue
         entry = {"Name": name, "Enabled": True}
+        if name == "AgentQA":
+            entry["TargetConfigurationAllowList"] = ["Development", "DebugGame", "Debug"]
         if name in PLUGINS:
             entry["TargetAllowList"] = ["Editor"]
         additions.append(entry)
@@ -367,6 +369,9 @@ def extra_path(folder, rel):
     top = parts[0]
     if not (
         vendor_dll
+        or (folder.name == "AgentQA" and rel in {
+            "Tools/agentqa.py", "Tools/encode.py", "Tools/qa_suite.py", "Tools/schemas.json"
+        })
         or (top == "Tools" and suffix in PUBLIC_TEXT | {".cs", ".csproj", ".ps1"})
         or (top in {"Docs", "Documentation"} and suffix in PUBLIC_TEXT | {".png"})
         or (top == "ThirdPartyNotices" and (suffix in PUBLIC_TEXT or parts[-1] == "Version.json"))

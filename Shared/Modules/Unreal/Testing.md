@@ -29,7 +29,7 @@ Record the exact filter, target, revision, expected case names and observed resu
 
 ## Milestones and packages for QA
 
-Developers run the full automation suite and validate the exact package at agreed milestones and QA releases. For every candidate, identify the package, configuration, hash and matching source revision or snapshot. Preserve the previous candidate.
+Developers run the full automation suite for the [agreed stage](Suites.md) and validate the exact package at agreed milestones and QA releases. First playable covers every distinct requested behaviour, applicable visuals and the reviewer controls. Defer exhaustive content variants, Shipping and resilience work to their stages. Preserve explicit project requirements. For every candidate, identify the package, configuration, hash and matching source revision or snapshot. Preserve the previous candidate.
 
 Cold-launch the staged or extracted candidate at the target resolution. Exercise the golden path, affected focused paths, reset and recovery. Inspect each visible outcome against the [brief](Paths.md#visual-direction), including transitions and settled states. Local captures can help. Keep editor, packaged and device results separate. Give independent QA the [replay steps](Paths.md#handoff) and known limits, including skipped or blocked checks.
 
@@ -49,6 +49,6 @@ If a required route fails, report the first failed action and stop dependent run
 
 Derive expected outcomes from the brief before reading results. Use the [handoff](Paths.md#handoff) to check coverage before scheduling tests. Match the package hash, source revision, relevant settings and inputs. Check what each assertion, log or frame actually proves. A successful tap alone cannot verify the resulting screen.
 
-Credit matching evidence to the developer. Skip covered checks unless a fresh run is required or answers a specific question. For gaps, conflicts, changed conditions or material risks, run the smallest case that resolves the question. Preserve failures and report gaps you cannot test. Respect explicit independent checks and stricter release gates.
+Credit matching evidence to the developer. Independent QA reruns the handed-over paths for the selected stage. Inspect the expected results against the brief first and keep separate observations. Reuse other matching evidence unless another run answers a specific question. For gaps, conflicts, changed conditions or material risks, run the smallest case that resolves the question. Preserve failures and report gaps you cannot test. Respect explicit independent checks and stricter release gates.
 
-For a full Build Review, independently exercise the golden path and recovery on the supplied candidate. Use that run for requested footage where possible. Keep developer evidence, QA observations and human acceptance distinct.
+For a full Build Review, independently exercise the golden path, recovery and the other selected paths on the supplied candidate. Use that run for requested footage where possible. Keep developer evidence, QA observations and human acceptance distinct.

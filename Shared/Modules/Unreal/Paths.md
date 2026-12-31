@@ -123,6 +123,11 @@ As a quick negative check, disable `select` in a copy of the plan. The checker s
 
 ## Handoff
 
+Developers build and maintain the [executable paths for each suite](Suites.md) as features land.
+The optional structural plan above never proves execution. Hand over the working runner and paths,
+the checks they perform and a replay command for the exact candidate. QA reuses those definitions
+and runs them independently. Keep visual evidence and open review questions with each path.
+
 Use these lines in the [existing task](../../Core/Work.md#phase-boundaries). Omit unused details.
 
 | Handoff | Fill in or link |
