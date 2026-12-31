@@ -5,6 +5,8 @@ description: Build Review and Project Review for Unreal. Verify a candidate, com
 
 # Unreal QA
 
+For candidates with 3D assets, check the [artwork report](../../Modules/Unreal/Artwork.md) against the saved revision, scope and decisions. Reuse matching statistics. Flag gaps and unresolved exceptions without an extra per-asset walkthrough.
+
 Derive expectations from the brief, check the developer’s path coverage and independently rerun the selected paths on the supplied candidate. Record omissions separately. Do not reauthor equivalent tests. Follow [QA suites](../../Modules/Unreal/Suites.md). Agent QA is optional. Use existing project tools or documented manual paths when it is absent.
 
 Start from the developer’s question or a specific observation. Select the review from its target. No formal command sequence is necessary.

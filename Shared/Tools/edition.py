@@ -6,7 +6,7 @@ from pathlib import Path
 
 from notes import ID, sections
 
-COMMANDS = ('skills', 'paths', 'standards', 'lint', 'unreal', 'capabilities', 'publish', 'qa')
+COMMANDS = ('skills', 'paths', 'standards', 'lint', 'unreal', 'capabilities', 'publish', 'qa', 'artwork')
 SETTINGS = {"unrealProject", "detectUnreal", "pausedUnreal"}
 RULES = {
     "unreal": (
@@ -82,6 +82,8 @@ def instructions(c, level):
                        "and validate its target at milestones. Developers hand over executable paths. QA replays "
                        "the selected suite independently. Use Agent QA only if available. "
                        "(Modules/Unreal/Testing.md and Modules/Unreal/Suites.md)")
+        actions.append("- 3D artwork: assess at import and setup. Run kit.py artwork audit once before candidate "
+                       "sign-off and batch exceptions for human review. (Modules/Unreal/Artwork.md)")
         actions.append("- Prefer offscreen deterministic replay. Separate foreground QA and human touchscreen "
                        "checks. (Modules/Unreal/Testing.md#unattended-replay)")
         actions.append("- Win64 packaging or packaged QA only: use Publish/Windows, keep comparisons in "
@@ -94,7 +96,8 @@ def verify(shared, c):
         for path in ("Modules/Unreal/Capabilities.md", "Modules/Unreal/capabilities.py",
                      "Modules/Unreal/Paths.md", "Modules/Unreal/paths.py", "Modules/Unreal/bootstrap.py",
                      "Modules/Unreal/Suites.md", "Modules/Unreal/qa.py",
-                     "Modules/Unreal/engine_discovery.py",
+                     "Modules/Unreal/engine_discovery.py", "Modules/Unreal/Artwork.md",
+                     "Modules/Unreal/artwork.py", "Modules/Unreal/artwork_registry.py",
                      "Modules/Unreal/Testing.md", "Modules/Unreal/Publish.md",
                      "Modules/Unreal/publish.py", "Modules/Unreal/package_profile.py",
                      "Modules/Unreal/publish_guard.py",
@@ -246,8 +249,10 @@ def dispatch(shared, cmd, args):
         from paths import run
 
         return run(root, args)
-    if cmd in ("capabilities", "publish", "qa"):
-        if cmd == "qa":
+    if cmd in ("capabilities", "publish", "qa", "artwork"):
+        if cmd == "artwork":
+            from artwork import run
+        elif cmd == "qa":
             from qa import run
         elif cmd == "publish":
             from publish import run

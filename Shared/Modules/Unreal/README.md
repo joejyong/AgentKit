@@ -38,6 +38,8 @@ Use the [Unreal C++ guidance](Cpp.md) and [formatter profile](style.clang-format
 
 ## Authoring and validation
 
+For 3D content follow [Artwork](Artwork.md) at import and setup. Prefer Nanite on compatible meshes. Before sharing a candidate, run `kit.py artwork audit` once and review the exceptions together.
+
 For a family of related world actors, use a domain manager. It observes the world owner, coordinates the group and keeps members independent of UI and other domains. Members keep local behaviour. Before changing the design, compare the most general [verified example](Architecture.md#first-pass-before-editing) with the current caller and project decision. Follow a clear fit. Recommend the standard first. Before departing, obtain the named developer's own explanation of why the alternative fits better and [record the decision](Architecture.md#developer-justification). A choice alone cannot authorise a deviation.
 
 Before changing ownership, identify the native class, Blueprint and placed actor. Explain what the designer can edit, where the actor lives, how its state starts and ends and what other maps or players use it. Agree any unresolved split with the owner. Reuse decisions already given for the feature.

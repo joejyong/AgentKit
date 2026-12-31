@@ -19,6 +19,8 @@ After changing a tool or its schema, update the owning declaration, version, gui
 
 ## Develop and review
 
+For 3D assets, follow the [artwork guide](Shared/Modules/Unreal/Artwork.md). Run `python -B "Agent Kit/Shared/kit.py" artwork audit` from an installed project before candidate sign-off.
+
 Follow [the shared testing standard](Shared/Core/Testing.md) and [Unreal testing](Shared/Modules/Unreal/Testing.md). Use focused tests during development. Run full automation and validate the exact package at milestones and for QA releases. The user approves test corrections, artistic work and the complete experience.
 
 Use [Unreal Dev](Shared/Skills/unreal-dev/SKILL.md) to start, update or refactor a project and [Unreal QA](Shared/Skills/unreal-qa/SKILL.md) for an independent review. Keep the developer's approved brief and revisions with the project. Use [golden and focused paths](Shared/Modules/Unreal/Paths.md) for repeatable checks. A path plan describes expected outcomes. Run the actual checks with the project's own tools.
