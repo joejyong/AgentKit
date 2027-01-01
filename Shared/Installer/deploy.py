@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from policy import EDITION, edition_name, support, load, mode, modules, root_for, shared_files, unique, validate, version_of
+from policy import EDITION, edition_name, support, load, mode, modules, root_for, shared_files, unique, validate, version_of, upgrade_notice
 
 ENTRY = "AGENTS.md"
 STAMP = "Installed.json"
@@ -224,8 +224,12 @@ def deploy(src, cmd, args, *, inspect_root=None):
     version = version_of(src)
     if previous and version[0] != previous["major"]:
         raise ValueError("Major upgrades require an explicit migration.")
-    if cmd == "update" and version < version_of(kit / "Shared"):
-        raise ValueError("Refusing a downgrade.")
+    if cmd == "update":
+        installed = version_of(kit / "Shared")
+        if version < installed:
+            raise ValueError("Refusing a downgrade.")
+        if version > installed and not a.apply:
+            print(upgrade_notice(installed, version))
     extension = None
     if support:
         extension = support.prepare(src, root, project_root, c, a, previous, cmd=cmd, kind=kind,
