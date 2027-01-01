@@ -1,5 +1,8 @@
 """Check what a project can find through its installed rules and checkpoint."""
 from pathlib import Path
+import os
+import shutil
+from unittest.mock import patch
 import subprocess
 import sys
 import tempfile
@@ -31,6 +34,24 @@ class Delivery(unittest.TestCase):
 
     def guide(self, path):
         return (self.shared / path).read_text(encoding="utf-8")
+
+    def test_newer_matching_source_recommends_upgrade_without_writing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            newer = Path(folder) / "Shared"
+            shutil.copytree(SOURCE, newer)
+            installed = self.guide("VERSION").strip()
+            major, minor, _ = map(int, installed.split("."))
+            available = f"{major}.{minor + 1}.0"
+            (newer / "VERSION").write_text(available + "\n", encoding="utf-8")
+            with patch.dict(os.environ, AGENT_KIT_SOURCE=folder):
+                rules = self.cli(self.shared / "kit.py", "rules")
+                self.assertIn(f"Upgrade recommended: {installed} -> {available}", rules)
+                preview = self.cli(newer / "kit.py", "setup", self.root)
+                self.assertIn(f"Upgrade recommended: {installed} -> {available}", preview)
+                self.assertEqual(self.guide("VERSION").strip(), installed)
+                self.cli(newer / "kit.py", "update", self.root, "--apply")
+                self.assertNotIn("Upgrade recommended", self.cli(self.shared / "kit.py", "rules"))
+                self.cli(self.shared / "kit.py", "check")
 
     def test_visual_review_distinguishes_evidence_and_requested_outputs(self):
         required = self.cli(self.shared / "kit.py", "rules").split("\nREQUIRED\n")[1].split("\nRECOMMENDED")[0]

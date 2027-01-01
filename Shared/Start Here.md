@@ -4,6 +4,8 @@ Agent Kit supplies task instructions, a decision index and shared tools. The sur
 
 ## Choose the correct root
 
+When `rules` reports a newer matching version, tell the owner the installed and available versions and recommend a reviewed upgrade at a suitable task boundary. Respect pins and manual update policies. For a stream import, route the recommendation to the stream owner. See [upgrade notices](README.md#upgrade-notices).
+
 - In a consumer project, run `python "Agent Kit/Shared/kit.py" rules` from the project root.
 - In the Agent Kit source project, run `python Shared/kit.py rules`. The source tree has its own AGENTS.md and Maintenance folder.
 - If the directory beside Shared has no Project.json or Installed.json, read the [installation skill](Skills/install-agent-kit/SKILL.md). Do not initialise during a read-only question.
