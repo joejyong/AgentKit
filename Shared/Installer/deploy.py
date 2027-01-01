@@ -170,6 +170,10 @@ def deploy(src, cmd, args, *, inspect_root=None):
         if cmd == "update" and (a.config or a.name or a.prefix):
             raise ValueError("Existing Kit. Preserve the current settings and omit --config, --name and --prefix.")
     fresh = cmd in ("init", "install")
+    existing_work = fresh and any(
+        item.name not in ("Agent Kit", ".git", "Install Agent Kit.cmd")
+        for item in project_root.iterdir()
+    )
     if cmd == "install" and kit.exists():
         raise ValueError(
             "Agent Kit already exists. For an import run init in place. Use update only for a standalone installation."
@@ -331,3 +335,8 @@ def deploy(src, cmd, args, *, inspect_root=None):
     else:
         apply_kit()
     print(f"Applied {len(changes)} Kit file(s). Verify project entry and run the installed check.")
+    if existing_work:
+        print("May I review this project's accessible previous conversations for decisions and linked files? "
+              "This is optional. See Shared/Skills/install-agent-kit/SKILL.md for recovery steps.")
+    if fresh and c["sourceControl"] == "git":
+        print("After staging, use kit.py check --staged to check the files available to a teammate.")

@@ -10,6 +10,8 @@ An automatic mode requires an approved depot and exact mapping. Before submissio
 
 ## Publish
 
+Check project dependencies with `kit.py check --change N`. Review new, ignored and locally edited inputs against the depot and this change. For a clean build, use a separate authorised client at the target revision with the proposed files applied, then follow [workstation verification](../../Core/Review.md#reproduce-the-project-on-another-workstation).
+
 Use a numbered change with explicit paths. Review `p4 opened -c N`, new files, required inputs, the diff, generated exclusions and the final description. When enabled, place the shared handover in the same change. Verify the actual submitted ID and remaining pending work using Perforce. A change can be renumbered.
 
 ## Description

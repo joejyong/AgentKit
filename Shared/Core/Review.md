@@ -12,6 +12,16 @@ Preserve the original failure. The agent can diagnose the test and propose a cor
 
 Review the test diff separately from the implementation. Verify the recorded approval covers the actual correction. Rerun the corrected test on a known bad case and a known good case where possible. Report both outcomes. No agent can approve its own change to an expectation.
 
+## Reproduce the project on another workstation
+
+Every project must carry its own build inputs, source, assets, configuration, project plugins, dependency manifests and required evidence. Use project-relative paths. Include these files in source control whenever present. Without source control, include them in the delivered directory. Document the supported base toolchain and versions, credentials provisioning and any service prerequisites. Keep secrets, local settings and generated caches out of the delivery.
+
+When adding a dependency, check its location and what makes it available on a clean machine. Record critical input paths in `Agent Kit/RequiredFiles.json` as a JSON array such as `["Plugins/Example/descriptor.json", "Build/dependencies.lock"]`. Use project-relative file paths with forward slashes. Include the list itself in the delivery. The validator checks listed files and links in the inspected notes. Review build scripts and actual dependency resolution for unlisted inputs.
+
+Before submitting, verify that required changes travel together. Run `python "Agent Kit/Shared/kit.py" check --staged` for the proposed Git tree or `check --change N` for a numbered Perforce change. For any provider, validate a separate clean tree with `check --copy "path/to/project"`. Use the intended revision plus the proposed change. Review missing files before including them. Replace local-only evidence links with a portable summary where appropriate.
+
+At first delivery and after dependency or setup changes, build and launch from a clean checkout or delivered copy using only the documented prerequisites. Verify the intended deployment and record the revision, environment, result and gaps. A successful file check alone leaves compilation and launch unverified.
+
 ## Before publication
 
 Account for [test outputs](TestFiles.md), including failed runs. Keep temporary copies out of the change. Preserve the evidence needed to reproduce the result.
