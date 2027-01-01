@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-from notes import ID, STATES, linked, read, sections, slug, state, walk
+from notes import ID, STATES, decision_roots, linked, read, sections, slug, state, walk
 from policy import support, RULES, mode, root_for, shared_files
 from providers import depot, p4
 
@@ -117,9 +117,11 @@ def check(kit, c, args):
     for key, (_, _, guide) in RULES.items():
         if c["rules"][key] != "off" and not (shared / guide).is_file():
             flag("Missing active guide: " + guide)
+    roots = decision_roots(kit, root)
     pages = {}
     allowed = (
         list(walk(docs))
+        + [page for folder in roots for page in walk(folder)]
         + [start, kit / "Project.md"]
         + [
             shared / r
@@ -170,7 +172,8 @@ def check(kit, c, args):
         if not any(link[0] == t for link in edges.get(index, set())):
             flag("Unlisted topic " + t.parent.name, "decisions")
     indexed = set().union(*(edges[t] for t in topics))
-    entries = {f for f in pages if (adrs in f.parents or docs / "ODRs" in f.parents)
+    record_dirs = [adrs, docs / "ODRs", *roots]
+    entries = {f for f in pages if any(folder in f.parents for folder in record_dirs)
                and f.name.startswith(("ADR-", "ODR-"))}
     listed = {(f, h) for f, h in edges.get(adrs / "Open.md", set()) if f in entries}
     declared = set()
@@ -254,6 +257,10 @@ def check(kit, c, args):
         )
     for level, msg in sorted(issues):
         print("ERROR" if level == "required" else "WARN", msg)
+    print("Decision folders:", ", ".join(str(folder.relative_to(root)) for folder in record_dirs))
+    outside = {target for target, _ in indexed if target not in entries and ID.match(target.stem)}
+    if outside:
+        print(f"WARN {len(outside)} linked decision files outside validation. Check DecisionRoots.json.")
     print(f"Checked {len(pages)} pages, {len(entries)} decisions and {len(declared)} open entries.")
     if any(level == "required" for level, _ in issues):
         return 1

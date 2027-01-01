@@ -134,6 +134,50 @@ Compare one retry with one cancellation.
                 "section overrides parent",
             )
             require("Gate clock" in call(root, "search", "ADR-EG-0001"), "exact ID search")
+            cache = kit / ".cache/search.sqlite3"
+            require(cache.is_file(), "persistent SQLite search index")
+            original = record.read_text(encoding="utf-8")
+            record.write_text(original.replace("Gate clock", "Museum opening"), encoding="utf-8")
+            require("Museum opening" in call(root, "search", "ADR-EG-0001"), "refresh edited record")
+            record.write_text(original.replace("retrieval: normal", "sensitivity: private"), encoding="utf-8")
+            require(not json.loads(call(root, "search", "ADR-EG-0001", "--json")), "withdraw private record")
+            record.write_text(original, encoding="utf-8")
+            cache.unlink()
+            require("Gate clock" in call(root, "search", "ADR-EG-0001"), "rebuild missing cache")
+            extra = root / "App/Decisions"
+            extra.mkdir(parents=True)
+            external = extra / "ADR-EG-0021-home.md"
+            external.write_text(original.split("## Open")[0].replace("0001", "0021"), encoding="utf-8")
+            config = kit / "DecisionRoots.json"
+            config.write_text('["App/Decisions"]', encoding="utf-8")
+            index = base / "Project/README.md"
+            previous = index.read_text(encoding="utf-8")
+            link = "[Home](../../../../App/Decisions/ADR-EG-0021-home.md)"
+            index.write_text(previous + "\n" + link, encoding="utf-8")
+            require("Gate clock" in call(root, "search", "ADR-EG-0021"), "registered decision")
+            duplicate = extra / "ADR-EG-0001-copy.md"
+            duplicate.write_text(original, encoding="utf-8")
+            require("Duplicate decision ID" in call(root, "search", "ADR-EG-0001", code=2), "duplicate ID")
+            duplicate.unlink()
+            call(root, "check")
+            index.write_text(previous + "\n" + link[:-1] + "#missing)", encoding="utf-8")
+            require("Missing heading" in call(root, "check", code=1), "registered heading")
+            index.write_text(previous, encoding="utf-8")
+            config.unlink()
+            require(not json.loads(call(root, "search", "ADR-EG-0021", "--json")), "remove root")
+            config.write_text('["../Outside"]', encoding="utf-8")
+            call(root, "search", "Gate", code=2)
+            config.unlink()
+            task = kit / "Documentation/Tasks/Launch.md"
+            task.write_text("---\naliases: OpeningDay\n---\n# Launch\n", encoding="utf-8")
+            require("Launch" in call(root, "search", "ningDay"), "partial alias")
+            task.unlink()
+            require(not json.loads(call(root, "search", "ningDay", "--json")), "deleted task")
+            history = kit / "Documentation/Archive"
+            history.mkdir(exist_ok=True)
+            (history / "Old.md").write_text("# ArchivedEntry\n", encoding="utf-8")
+            require("ArchivedEntry" in call(root, "search", "ArchivedEntry", "--archive"), "archive")
+            require(not json.loads(call(root, "search", "ArchivedEntry", "--json")), "archive isolation")
             for name, meta in (
                 ("Private", "sensitivity: private"),
                 ("Excluded", "retrieval: exclude"),

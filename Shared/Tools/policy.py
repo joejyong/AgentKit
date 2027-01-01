@@ -42,8 +42,8 @@ RULES = {
         "Core/Work.md",
     ),
     "search": (
-        "When the direct route is unclear",
-        "Use the local finder for permitted notes. Check the exact heading and its authority.",
+        "When locating a decision or task",
+        "Use kit.py search with the ID or feature. Check the matching heading and its authority. Follow topic links if it misses.",
         "Modules/Search/README.md",
     ),
     "writing": (

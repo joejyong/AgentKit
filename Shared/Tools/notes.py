@@ -1,6 +1,8 @@
 """Small, deliberately limited reader for the kit's own Markdown convention."""
 
+import json
 import os
+from pathlib import Path
 import re
 
 SKIP = {
@@ -24,22 +26,59 @@ def linked(p):
     return p.is_symlink() or bool(getattr(p.lstat(), "st_file_attributes", 0) & 0x400)
 
 
-def walk(base, archive=False):
+def decision_roots(kit, root):
+    """Only explicitly registered project directories can extend the default scope."""
+    config = kit / "DecisionRoots.json"
+    if config.is_symlink() or (config.exists() and linked(config)):
+        raise ValueError("Linked DecisionRoots.json is not allowed.")
+    if not config.exists():
+        return []
+    names = json.loads(config.read_text(encoding="utf-8-sig"))
+    if not isinstance(names, list):
+        raise ValueError("DecisionRoots.json must be a list of project-relative folders.")
+    roots = []
+    for name in names:
+        if not isinstance(name, str) or not Path(name).parts or Path(name).anchor:
+            raise ValueError("Expected a project-relative decision directory.")
+        folder = root
+        for part in Path(name).parts:
+            folder /= part
+            if (part.startswith(".") or part.lower() in SKIP | ARCHIVE
+                    or not folder.is_dir() or linked(folder)):
+                raise ValueError(f"Missing, linked or excluded decision directory: {name}")
+        if folder.is_relative_to(kit / "Shared") or kit.is_relative_to(folder):
+            raise ValueError(f"Invalid decision directory: {name}")
+        for other in [kit / "Documentation", kit / "Extensions", *roots]:
+            if folder.is_relative_to(other) or other.is_relative_to(folder):
+                raise ValueError(f"Overlapping decision directory: {name}")
+        roots.append(folder)
+    return roots
+
+
+def inventory(base, archive=False, decision=None):
     if not base.is_dir() or linked(base):
         return
-    for root, dirs, names in os.walk(base):
-        folder = type(base)(root)
-        dirs[:] = [
-            x
-            for x in dirs
-            if not x.startswith(".")
-            and x.lower() not in SKIP
-            and (archive or x.lower() not in ARCHIVE)
-            and not linked(folder / x)
-        ]
-        for name in sorted(names):
-            if name.lower().endswith(".md") and not name.startswith(".") and not linked(folder / name):
-                yield folder / name
+    pending = [base]
+    while pending:
+        with os.scandir(pending.pop()) as entries:
+            for entry in entries:
+                name = entry.name.lower()
+                if name.startswith(".") or entry.is_symlink():
+                    continue
+                if entry.is_dir(follow_symlinks=False):
+                    if name not in SKIP and (archive or name not in ARCHIVE) and not linked(Path(entry.path)):
+                        pending.append(Path(entry.path))
+                elif name.endswith(".md") and entry.is_file(follow_symlinks=False):
+                    if decision and not name.startswith(decision):
+                        continue
+                    info = entry.stat(follow_symlinks=False)
+                    if not getattr(info, "st_file_attributes", 0) & 0x400:
+                        yield entry.path, info
+
+
+def walk(base, archive=False):
+    for path, _ in inventory(base, archive):
+        yield Path(path)
 
 
 def read(p, archive=False):

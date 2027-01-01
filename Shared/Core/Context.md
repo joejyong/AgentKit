@@ -10,7 +10,7 @@ Start with the requested object and revision. Open a named document directly. Fo
 | Where did work stop? | One [current row](../../Documentation/AgentHandover.md), then the owning task and its dated evidence. |
 | What did a colleague do? | A relevant change and its handover. Verify the current implementation before teaching it. |
 
-If a route is missing, use [aliases](../../Documentation/Retrieval.md) or the configured finder. Read the best two or three results. Broaden only to answer a specific gap. Repair routes when editing within scope. Report gaps during a review.
+When search is enabled, use `python "Agent Kit/Shared/kit.py" search "door timer"` to locate a decision by ID, [alias](../../Documentation/Retrieval.md) or feature before reading long notes. Check the best two or three headings against the decision directory. Read the relevant section, including any local status, linked parent and exception. A miss can mean the app's records are outside the indexed folders. Follow the topic links and check the project's registered decision folders before asking for the choice again. Repair routes when editing within scope.
 
 To resume without the previous conversation, follow the current row to the task's State and [verify the handoff](Work.md#phase-boundaries). Read the linked brief and decisions for this change. Open a detailed log only to resolve a specific gap. For a revision, use the recorded parent and approved feedback. Do not search unrelated projects, private review material or old chats for missing context.
 
