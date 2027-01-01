@@ -283,6 +283,8 @@ def render(c, kit):
         f"# {c['project']} · Agent Kit {'.'.join(map(str, version_of(shared)))} ({EDITION}, {mode(kit)})",
         "Apply the scope, permission and conflict rules in Shared/Start Here.md.",
         "Guide paths below are relative to Shared. Local instructions use project-root paths.",
+        "Keep project dependencies and required evidence inside the project. Include them in source control when present. "
+        "Verify a clean copy under Core/Review.md.",
         "New ADRs use ADR-" + (c["prefix"] + "-" if c["prefix"] else "") + "NNNN. Preserve existing IDs.",
     ]
     if provider:

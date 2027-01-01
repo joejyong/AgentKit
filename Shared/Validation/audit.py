@@ -37,6 +37,9 @@ def pending(root, c, number):
 def check(kit, c, args):
     p = argparse.ArgumentParser(description="Validate the installed kit and selected publication inputs.")
     p.add_argument("--submit", action="store_true")
+    delivery = p.add_mutually_exclusive_group()
+    delivery.add_argument("--copy", type=Path, help="Validate a separate project export or clean sync")
+    delivery.add_argument("--staged", action="store_true", help="Validate a temporary export of the Git index")
     p.add_argument(
         "--files", nargs="+", help="Exact project-relative proposed files, including the new note"
     )
@@ -45,6 +48,14 @@ def check(kit, c, args):
     if support:
         support.add_check_options(p)
     a = p.parse_args(args)
+    from portability import check_copy, check_inputs, check_pending, check_staged
+
+    if a.copy or a.staged:
+        if len(args) != (1 if a.staged or args[0].startswith("--copy=") else 2):
+            p.error("Run the delivery check separately from other checks.")
+        if a.staged:
+            return check_staged(kit, check)
+        return check_copy(kit, a.copy, check)
     root = root_for(kit)
     kind = mode(kit)
     shared = kit / "Shared"
@@ -72,6 +83,7 @@ def check(kit, c, args):
 
     from deploy import STAMP, digest, safe
 
+    check_inputs(kit, root, flag)
     stamp = json.loads((kit / STAMP).read_text(encoding="utf-8-sig"))
     if kind == "standalone":
         for rel, expected in stamp["files"].items():
@@ -137,11 +149,10 @@ def check(kit, c, args):
         )
     )
     if c["rules"]["handovers"] != "off":
-        sys.path.insert(0, str(shared / "Modules/Handovers"))
-        from feed import parse
-
         if not (kit / "Handovers").is_dir() or linked(kit / "Handovers"):
             flag("Missing or linked handover directory.")
+        else:
+            allowed.extend(walk(kit / "Handovers"))
     for f in set(allowed):
         if not f.is_file() or linked(f):
             continue
@@ -152,9 +163,13 @@ def check(kit, c, args):
     for f, (_, text) in pages.items():
         edges[f] = set()
         for ref in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", text):
-            if re.match(r"^\w+:|^//", ref):
+            decoded = unquote(ref)
+            if re.match(r"^(?:file:|[a-z]:|[/\\])", decoded, re.IGNORECASE):
+                flag(f"Use a project-relative link: {f.name} -> {ref}")
                 continue
-            file, _, frag = unquote(ref).partition("#")
+            if re.match(r"^[\w+.-]+:", ref):
+                continue
+            file, _, frag = decoded.partition("#")
             target = (f.parent / file).resolve() if file else f
             edges[f].add((target, frag))
             if not target.is_relative_to(root):
@@ -165,6 +180,8 @@ def check(kit, c, args):
                 frag and target in pages and frag not in {slug(s[1]) for s in sections(pages[target][1])}
             ):
                 flag(f"Missing heading: {f.name} → {ref}")
+    if a.change is not None:
+        check_pending(kit, root, paths, edges, flag)
     adrs = docs / "ADRs"
     index = adrs / "README.md"
     topics = {f for f in pages if f.parent.parent == adrs and f.name == "README.md"}
@@ -225,6 +242,9 @@ def check(kit, c, args):
             ):
                 incoming.append(target)
         if c["rules"]["handovers"] != "off":
+            sys.path.insert(0, str(shared / "Modules/Handovers"))
+            from feed import parse
+
             if any(not r.startswith(feed_prefix) for r, _ in paths) and len(incoming) != 1:
                 flag("Include one new shared handover with the change.", "handovers")
             for file in incoming:

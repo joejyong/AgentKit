@@ -217,7 +217,9 @@ Compare one retry with one cancellation.
             profile_args = ("--profile", profile, "--prefix", "EG", "--name", "Example Game")
             install(root, *profile_args)
             require(not kit.exists() and agent.read_bytes() == custom, "preview wrote files")
-            install(root, *profile_args, "--apply")
+            installed = install(root, *profile_args, "--apply")
+            require("previous conversations" in installed, "offer existing project recovery")
+            require("previous conversations" not in update(root, "--apply"), "avoid repeated recovery prompts")
             call(root, "rules", "--verify")
             active = call(root, "rules")
             work = (kit / "Shared/Core/Work.md").read_text(encoding="utf-8")
@@ -240,6 +242,23 @@ Compare one retry with one cancellation.
                 "preview, apply, preserve instructions, structural check and repeat update",
             )
             if profile == "minimal":
+                inputs = kit / "RequiredFiles.json"
+                inputs.write_text('["Dependencies/tool.txt"]', encoding="utf-8")
+                require("Dependencies/tool.txt" in call(root, "check", code=1), "missing local dependency")
+                fresh_copy = tmp / "Second workstation"
+                shutil.copytree(root, fresh_copy)
+                (root / "Dependencies").mkdir()
+                (root / "Dependencies/tool.txt").write_text("portable", encoding="utf-8")
+                call(root, "check")
+                require("Dependencies/tool.txt" in call(root, "check", "--copy", fresh_copy, code=1),
+                        "missing dependency on second machine")
+                shutil.copytree(root / "Dependencies", fresh_copy / "Dependencies")
+                call(root, "check", "--copy", fresh_copy)
+                inputs.unlink()
+                local_link = kit / "Documentation/Tasks/Local.md"
+                local_link.write_text("[Machine](file:///C:/Local/report.txt)", encoding="utf-8")
+                require("Local.md" in call(root, "check", code=1), "machine-local link")
+                local_link.unlink()
                 require(not (kit / "Shared/Modules/Cpp").exists(), "unselected module installed")
                 rulefile = kit / "Shared/Studio.json"
                 original = rulefile.read_bytes()
@@ -317,6 +336,25 @@ Compare one retry with one cancellation.
                 git("commit", "-qm", "Initial local fixture")
                 require(note.stem in call(root, "feed", "list"), "Git commit missed")
                 print("PASS Git pending versus committed notes in an isolated repository")
+                report = root / "Output/report.md"
+                report.parent.mkdir()
+                report.write_text("Local evidence", encoding="utf-8")
+                (root / ".gitignore").write_text("Output/\n", encoding="utf-8")
+                task = kit / "Documentation/Tasks/Delivery.md"
+                task.write_text("[Report](../../../Output/report.md)", encoding="utf-8")
+                call(root, "check")
+                git("add", "--", "Agent Kit", "AGENTS.md", ".gitignore")
+                before = git("ls-files", "--stage")
+                task.write_text("Unstaged fix", encoding="utf-8")
+                missing = call(root, "check", "--staged", code=1)
+                require("Delivery.md" in missing and "Output/report.md" in missing, "missing staged evidence")
+                require(before == git("ls-files", "--stage"), "staged check changed the index")
+                task.write_text("[Report](Evidence.md)", encoding="utf-8")
+                (task.parent / "Evidence.md").write_text("# Reviewed summary", encoding="utf-8")
+                git("add", "--", "Agent Kit/Documentation/Tasks")
+                call(root, "check", "--staged")
+                require("Output/report.md" not in git("ls-files"), "ignored report was staged")
+                print("PASS staged links, unstaged edits and ignored evidence")
         plain = tmp / "two readers"
         plain.mkdir()
         install(plain, "--apply")
@@ -411,6 +449,16 @@ Compare one retry with one cancellation.
             call(project, "check", "--change", number, code=1)
             demo = draft(project)
             perforce("add", "-c", number, str(demo))
+            call(project, "check", "--change", number)
+            manifest = project / "Agent Kit/RequiredFiles.json"
+            manifest.write_text('["Plugins/Example.txt"]', encoding="utf-8")
+            dependency = project / "Plugins/Example.txt"
+            dependency.parent.mkdir()
+            dependency.write_text("Project dependency", encoding="utf-8")
+            perforce("add", "-c", number, str(manifest))
+            missing = call(project, "check", "--change", number, code=1)
+            require("Plugins/Example.txt" in missing, "local dependency absent from changelist")
+            perforce("add", "-c", number, str(dependency))
             call(project, "check", "--change", number)
             drafts = call(project, "feed", "list")
             require(not drafts.strip(), "pending Perforce handover announced: " + drafts)
