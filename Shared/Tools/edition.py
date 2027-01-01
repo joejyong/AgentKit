@@ -110,10 +110,25 @@ def validate_check_options(c, p, a):
 
 
 def check_project(root, kit, c, flag):
+    from deploy import safe
     from selection import matched_project
 
     try:
-        matched_project(root, c)
+        project = matched_project(root, c)
+        if project:
+            descriptor = json.loads(project.read_text(encoding="utf-8-sig"))
+            folders = descriptor.get("AdditionalPluginDirectories", [])
+            if not isinstance(folders, list):
+                raise ValueError("Expected an array of AdditionalPluginDirectories.")
+            for folder in folders:
+                if not isinstance(folder, str):
+                    raise ValueError("Expected strings in AdditionalPluginDirectories.")
+                try:
+                    path = safe(project.parent, folder.replace("\\", "/").rstrip("/").removeprefix("./"))
+                except ValueError as exc:
+                    raise ValueError(f"AdditionalPluginDirectories must be project-relative: {folder}") from exc
+                if not path.is_dir():
+                    flag(f"Missing AdditionalPluginDirectories folder: {folder}")
     except (OSError, ValueError) as exc:
         flag(str(exc))
         return

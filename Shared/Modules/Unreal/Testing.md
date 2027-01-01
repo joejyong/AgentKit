@@ -2,6 +2,12 @@
 
 Apply [Red-Green-Refactor](../../Core/Testing.md) to deterministic behaviour. Use the project's existing runner, Automation filters and [paths](Paths.md). Choose a check that can observe the promised result.
 
+## Build from a clean workstation
+
+Keep required project and third-party plugins under the project's `Plugins/` directory. Include descriptors, source, content, config, third-party libraries and required prebuilt files in the submitted project, subject to distribution rights. Record essential files such as plugin descriptors in `Agent Kit/RequiredFiles.json`. Verify which enabled plugins come with the specified engine version. Flag any additional dependency that resolves only through a personal engine installation, absolute path or local junction.
+
+Follow [workstation verification](../../Core/Review.md#reproduce-the-project-on-another-workstation). Use a clean workspace with the declared engine, SDK and toolchain. Build the editor target from the delivered files, open the project and exercise the affected plugin. Package and launch the required target for deployment. Record which steps ran. The descriptor check covers explicit additional plugin folders. The clean build tests whether the full dependency set is present.
+
 ## Unattended replay
 
 Apply [desktop access](../../Core/Testing.md#desktop-access). Prefer deterministic replay whenever it covers the test. Start offscreen in both modes, including for a single case. Use a virtual input user or equivalent that exercises the real application controls without driving the desktop. Direct state changes can prepare a scene but do not prove the visitor route.
