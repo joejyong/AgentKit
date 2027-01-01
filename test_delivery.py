@@ -35,6 +35,28 @@ class Delivery(unittest.TestCase):
     def guide(self, path):
         return (self.shared / path).read_text(encoding="utf-8")
 
+    def test_resume_check_upgrades_only_the_standard_entry(self):
+        entry = self.root / "AGENTS.md"
+        current = entry.read_bytes()
+        self.assertEqual(current.count(b"24 hours"), 1)
+        self.assertIn(b"#check-for-agent-kit-updates", current)
+        old = b"\r\n".join(line for line in current.splitlines() if b"24 hours" not in line)
+        old = old.replace(b"\r\n\r\n<!-- Agent Kit end -->", b"\r\n<!-- Agent Kit end -->")
+        prefix = b"\xef\xbb\xbf# Local policy\r\n"
+        suffix = b"\r\nKeep this instruction.\r\n"
+        entry.write_bytes(prefix + old + suffix)
+        self.install()
+        migrated = entry.read_bytes()
+        self.assertTrue(migrated.startswith(prefix) and migrated.endswith(suffix))
+        self.assertEqual(migrated.count(b"24 hours"), 1)
+        self.install()
+        self.assertEqual(entry.read_bytes(), migrated)
+        custom = prefix + old.replace(b"## Agent Kit", b"## Custom policy") + suffix
+        entry.write_bytes(custom)
+        self.install()
+        self.assertEqual(entry.read_bytes(), custom)
+        self.assertIn("## Check for Agent Kit updates", self.guide("Start Here.md"))
+
     def test_newer_matching_source_recommends_upgrade_without_writing(self):
         with tempfile.TemporaryDirectory() as folder:
             newer = Path(folder) / "Shared"

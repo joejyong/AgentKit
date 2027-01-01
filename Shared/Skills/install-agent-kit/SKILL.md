@@ -28,6 +28,8 @@ For ZIP installs and updates, use a dedicated temporary extraction folder outsid
 3. Run rules and check from the target. Confirm the active version, root pointer, documentation route and applicable provider. If the pointer is pending, provide the [exact snippet](../../Installer/Entry.md) and report the incomplete check. Never claim a clean installation with a missing entry.
 4. Report mode, version, changed project files, validation results and any outstanding decisions. Leave publishing and stream administration to explicit authorisation. Never change Shared from a consuming stream.
 
+After a verified installation or update, record the installed version, approved source, branch, verified revision and sync time in the project's [Agent Kit update record](../../Start%20Here.md#check-for-agent-kit-updates). For an archive of uncertain origin record only the known facts. Follow the same check on resume even when the project maintains a custom entry pointer.
+
 ## Recover existing project decisions
 
 After first setup in an existing project, offer once to review accessible previous conversations for this project and identify decisions and linked files. Wait for the owner's agreement before reading history. Installation can finish independently. If several apps share a folder, establish which app owns each record. Prefer separate project roots for independent apps.
