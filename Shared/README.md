@@ -8,6 +8,12 @@ The default `minimal` profile works with one person and one agent. It keeps proj
 
 The `handoff` rule keeps enough context for your next session. The separate `handovers` and `inbox` rules manage shared notes. Both are off in `minimal`, recommended in `git` and required in `perforce`.
 
+## Upgrade notices
+
+For a first comparison with older installations, run `python -B Shared/kit.py setup "D:\Projects\Example"` from the approved matching checkout or extracted distribution. The preview reports the installed and available versions before any update.
+
+From 1.6.0, set the optional environment variable `AGENT_KIT_SOURCE` to the absolute folder containing the approved distribution's `Shared` directory. Keep it outside version control. The installed `rules` command reads the version and edition from that folder. Notices reflect the copy available there. Refresh it through the authorised workflow. A different edition, unavailable source or major migration requires review.
+
 ## Optional setup
 
 Use the distribution that matches the project. `python -B Shared/kit.py setup "D:\Projects\Example" --entry` previews a first installation or an update to a standalone copy. Pick a profile at first install with `--profile`. Review the policy, folder and proposed files. Add `--apply` to run without prompting or `--confirm` for interactive setup. Use `--details` to see each managed path. Run the installed `rules` and `check` commands afterwards.

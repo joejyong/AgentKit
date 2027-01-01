@@ -1,6 +1,7 @@
 """The only rule catalogue. Every enabled rule has a trigger and a guide."""
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -274,6 +275,31 @@ def shared_files(shared, c=None):
     return paths
 
 
+def upgrade_notice(installed, available):
+    if available <= installed:
+        return ""
+    current = ".".join(map(str, installed))
+    latest = ".".join(map(str, available))
+    if installed[0] != available[0]:
+        return f"Major version {latest} available. Review migration from {current} with the owner."
+    return f"Upgrade recommended: {current} -> {latest} ({EDITION}). Respect project pins and review the preview first."
+
+
+def source_notice(shared):
+    source = os.environ.get("AGENT_KIT_SOURCE")
+    if not source:
+        return ""
+    candidate = Path(source) / "Shared"
+    if not candidate.is_absolute():
+        return "Update check skipped. AGENT_KIT_SOURCE needs an absolute folder path."
+    try:
+        if edition_name(candidate) != EDITION:
+            return "Update check skipped. AGENT_KIT_SOURCE points to a different edition."
+        return upgrade_notice(version_of(shared), version_of(candidate))
+    except (OSError, ValueError, TypeError, KeyError):
+        return "Update check unavailable. Check AGENT_KIT_SOURCE and its version metadata."
+
+
 def render(c, kit):
     shared = kit / "Shared"
     base = shared.relative_to(root_for(kit)).as_posix()
@@ -287,6 +313,9 @@ def render(c, kit):
         "Verify a clean copy under Core/Review.md.",
         "New ADRs use ADR-" + (c["prefix"] + "-" if c["prefix"] else "") + "NNNN. Preserve existing IDs.",
     ]
+    notice = source_notice(shared)
+    if notice:
+        lines.append(notice)
     if provider:
         lines.extend(
             [
