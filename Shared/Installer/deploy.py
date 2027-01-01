@@ -58,6 +58,14 @@ def entry(src, old):
             raise ValueError(
                 "Ambiguous Agent Kit block in AGENTS.md. Preserve one valid Start Here link."
             )
+        # Upgrade only the original stock block. Custom pointers still reach Start Here.
+        end = "<!-- Agent Kit end -->"
+        previous = block.rsplit("\n\n", 1)[0] + "\n" + end
+        for newline in (b"\r\n", b"\n"):
+            original = previous.encode().replace(b"\n", newline)
+            if original in old:
+                updated = block.rstrip("\n").encode().replace(b"\n", newline)
+                return old.replace(original, updated, 1)
         return old
     if re.search(r"Agent(?:%20| )Kit/Shared/Start(?:%20| )Here\.md", text):
         return old
