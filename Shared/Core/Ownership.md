@@ -19,7 +19,7 @@ Keep private experiments at the source. A local check in a confirmed private pro
 
 ## Portable components
 
-Each maintained component can carry its own AgentContext folder. Keep concise guides and Decisions/*.md there. Use stable component names and distinct decision IDs. Write the approved decision, rationale, applicability, version, limits and evidence in Markdown. Mention other components by stable name and look them up separately. Declare actual technical dependencies in the build system. Keep project exceptions and speculative work outside the component.
+Each maintained component can carry its own AgentContext folder. Keep concise guides and Decisions/*.md there. Use stable component names and distinct decision IDs. Write the approved decision, rationale, applicability, version, limits and evidence in Markdown. Mention other components by stable name and look them up separately. A manifest may list sibling names in `"related": ["Example"]` for optional links to their AgentContext Markdown. Those links are never a dependency on another database. Declare actual technical dependencies in the build system. Keep project exceptions and speculative work outside the component.
 
 From a confirmed owning project with search enabled run the following using its installed kit.py. Preview first, then append --apply. Register an existing reviewed Component.json to consume another owner's work. Only create a new manifest in a component this project maintains. Register additional components in the same way. The registry stores project-relative paths. Use `context list` to check the actual owner.
 
