@@ -15,6 +15,10 @@ Reuse existing answers. Infer ordinary details from the project file and approve
 - If both delivery methods are possible and no selection is recorded, ask whether to use an existing Main import or a standalone release. Never create an import, change a pin or sync without the required project authority.
 - Check [studio constraints](../../Studio.json) before selecting a profile. Preserve project-specific rules. Default to manual updates if authority is unclear. Confirm material choices such as mandatory handovers, studio naming or automatic updates before introducing new obligations. Use a reviewed config for deviations. A team roster is unnecessary.
 
+## Confirm the owning project
+
+Before first installation or adoption of an unconfirmed Kit, identify the intended canonical folder. Explain the [four purposes](../../Core/Ownership.md) in ordinary language and confirm the root and purpose together. Reuse explicit owner instructions. Propose a short stable ID and pass --purpose and --project-id in both commands. Do not assume the editor's first folder is the owner. Use one Kit for multiple workstreams in that root. Confirmed setups expose the project-local Agent Kit Handover selector.
+
 ## Select modules
 
 Use the matching edition of Agent Kit. Read the available `setup --help` options before selecting integrations. Choose the profile independently of the project type. Keep existing policy and local instructions on repeat setup. A missing optional module needs no remediation unless the task depends on it.

@@ -313,6 +313,12 @@ def render(c, kit):
         "Verify a clean copy under Core/Review.md.",
         "New ADRs use ADR-" + (c["prefix"] + "-" if c["prefix"] else "") + "NNNN. Preserve existing IDs.",
     ]
+    from ownership import read_owner
+    identity = read_owner(kit,False)
+    if identity:
+        lines.append(f"Canonical project {identity['id']} ({identity['purpose']}) at {root_for(kit)}. "
+                     "Use Core/Ownership.md. Offer Agent Kit Handover for upstream work. "
+                     "Prepare and verify indexes before delivery.")
     notice = source_notice(shared)
     if notice:
         lines.append(notice)

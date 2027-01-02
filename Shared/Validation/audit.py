@@ -34,12 +34,12 @@ def pending(root, c, number):
     return paths, record["Description"]
 
 
-def check(kit, c, args):
+def check(kit, c, args, *, delivery=False, changed=None):
     p = argparse.ArgumentParser(description="Validate the installed kit and selected publication inputs.")
     p.add_argument("--submit", action="store_true")
-    delivery = p.add_mutually_exclusive_group()
-    delivery.add_argument("--copy", type=Path, help="Validate a separate project export or clean sync")
-    delivery.add_argument("--staged", action="store_true", help="Validate a temporary export of the Git index")
+    options = p.add_mutually_exclusive_group()
+    options.add_argument("--copy", type=Path, help="Validate a separate project export or clean sync")
+    options.add_argument("--staged", action="store_true", help="Validate a temporary export of the Git index")
     p.add_argument(
         "--files", nargs="+", help="Exact project-relative proposed files, including the new note"
     )
@@ -130,6 +130,19 @@ def check(kit, c, args):
         if c["rules"][key] != "off" and not (shared / guide).is_file():
             flag("Missing active guide: " + guide)
     roots = decision_roots(kit, root)
+    from ownership import read_owner
+    identity = read_owner(kit,False)
+    private = identity and identity["purpose"] in ("research","coordination","local") and not (delivery or a.submit)
+    if identity and (delivery or a.submit) and c["rules"]["search"] != "off":
+        from contexts import plan
+        if a.change is not None:
+            from delivery_context import verify_pending
+            verify_pending(kit,c,a.change,paths,flag)
+        else:
+            from delivery_context import affected
+            selected = changed if delivery else [name for name,_ in paths]
+            for output in plan(kit,affected(kit,selected) if selected is not None else None):
+                flag(f"Missing or stale {output.relative_to(root)}. Run context prepare and include the result.")
     pages = {}
     allowed = (
         list(walk(docs))
@@ -165,7 +178,10 @@ def check(kit, c, args):
         for ref in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", text):
             decoded = unquote(ref)
             if re.match(r"^(?:file:|[a-z]:|[/\\])", decoded, re.IGNORECASE):
-                flag(f"Use a project-relative link: {f.name} -> {ref}")
+                if private and f.is_relative_to(docs) and not f.is_relative_to(shared):
+                    issues.append(("recommended",f"External reference (local only): {f.name} -> {ref}"))
+                else:
+                    flag(f"Use a project-relative link: {f.name} -> {ref}")
                 continue
             if re.match(r"^[\w+.-]+:", ref):
                 continue
