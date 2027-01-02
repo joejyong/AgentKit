@@ -72,6 +72,9 @@ def instructions(c, level):
                        "Skills/unreal-qa/SKILL.md for review. Read Modules/Unreal/README.md for setup. Use project scripts, commandlets and local evidence.")
         actions.append("- Use focused Unreal checks during development. Run full automation and validate "
                        "the package at milestones and for QA releases. (Modules/Unreal/Testing.md)")
+        actions.append("- Work in place. In Present ask for explicit permission before a separate test project. "
+                       "In Away use a minimal fixture only if blocked. Start at Documentation/QA/README.md. "
+                       "(Modules/Unreal/Testing.md)")
         actions.append("- Prefer offscreen deterministic replay. Separate foreground QA and human touchscreen "
                        "checks. (Modules/Unreal/Testing.md#unattended-replay)")
     return actions
@@ -256,6 +259,10 @@ def prepare(src, root, project_root, c, a, previous, *, cmd, kind, rerun, fresh,
         def plan_files(self, kit, entry_files, controls, propose):
             from deploy import safe
             from skills import discovery
+            from selection import qa_home
+
+            if enabled:
+                qa_home(src, project_root, kit, propose, fresh)
 
             if external or a.skills:
                 for rel, (data, expected) in discovery(

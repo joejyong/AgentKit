@@ -5,6 +5,8 @@ description: Build Review and Project Review for Unreal. Verify a candidate, com
 
 # Unreal QA
 
+Start project QA at [the QA index](../../../Documentation/QA/README.md). Work in place. In Present, ask for explicit permission before creating a separate test project. Follow [the workspace rule](../../Modules/Unreal/Testing.md#use-the-existing-project) for blocked work, Away runs and cleanup.
+
 Start from the developer’s question or a specific observation. Select the review from its target. No formal command sequence is necessary.
 
 - **Build Review** checks a particular runnable candidate, its visitor experience and delivery. Use [the build checks](references/build.md).

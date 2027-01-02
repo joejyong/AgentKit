@@ -5,6 +5,8 @@ description: Brief Project, Start Project, Update Project or Refactor Project fo
 
 # Unreal Dev
 
+Start project QA at [the QA index](../../../Documentation/QA/README.md). Work in place. In Present, ask for explicit permission before creating a separate test project. Follow [the workspace rule](../../Modules/Unreal/Testing.md#use-the-existing-project) for blocked work, Away runs and cleanup.
+
 Choose the starting point from the request and the actual workspace. Follow the [current task](../../Core/Work.md#phase-boundaries) in this conversation or a new one. Respect the [requested team size](../../Core/Delegation.md#team-size-and-ownership).
 
 ## Brief Project
