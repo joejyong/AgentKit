@@ -459,6 +459,21 @@ def selected_files(folder, pinned):
         if src.exists():
             collect(src)
     documents = set(plugin_documents(descriptor))
+    for location in ("AgentContext", "Docs/AgentContext"):
+        context = local(folder/location)
+        if not local(context/"Component.json").is_file():
+            continue
+        from contexts import Scope, manifest, valid
+        info_context = manifest(context)
+        if info_context["name"] != name:
+            raise ValueError(f"Component identity differs from plugin: {name}")
+        scope = Scope(context, name, info_context["owner"], False)
+        records = scope.documents()
+        if not valid(scope,records):
+            raise ValueError(f"Missing or stale component index in {context}. Refresh at the source.")
+        payload[location+"/Context.sqlite"] = scope.output
+        documents.add(location+"/Component.json")
+        documents.update(location+"/"+key for key in records)
     documents.update(name for name in DOCUMENTS if local(folder / name).is_file())
     for rel in sorted(documents):
         if rel in payload:

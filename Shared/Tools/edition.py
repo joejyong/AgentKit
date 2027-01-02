@@ -374,3 +374,20 @@ def prepare(src, root, project_root, c, a, previous, *, cmd, kind, rerun, fresh,
                 apply_kit()
 
     return Setup()
+
+
+def context_folders(root):
+    """Discover component manifests without traversing source, content or linked plugins."""
+    from deploy import safe
+    base = safe(root, "Plugins")
+    if not base.is_dir():
+        return
+    for child in sorted(base.iterdir()):
+        if child.name.startswith(".") or child.is_symlink() or not child.is_dir():
+            continue
+        if getattr(child.lstat(),"st_file_attributes",0) & 0x400:
+            continue
+        for location in ("AgentContext","Docs/AgentContext"):
+            rel = "Plugins/" + child.name + "/" + location
+            if safe(root,rel+"/Component.json").is_file():
+                yield rel

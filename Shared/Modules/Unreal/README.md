@@ -47,3 +47,7 @@ Before changing ownership, identify the native class, Blueprint and placed actor
 Follow active naming rules when creating assets and structs. Keep imports reproducible. Preserve existing names, references and package ownership. Check generated assets as well as the intended output. Confirm map and plugin dependencies before submitting.
 
 Use the project's actual targets and approved validation scope. Start with focused checks. Validate saved assets in the owning level and integration map where applicable. Separate editor previews, runtime checks and performance measurements. Record configuration, resolution, build, input and limitations. Null rendering cannot establish visual quality. Only an explicit human review establishes acceptance.
+
+## Portable plugin decisions
+
+Use `kit.py context list` and `kit.py search --component <name> <query>` for a maintained plugin's own AgentContext or Docs/AgentContext. Register the folder in the source project for publication. Keep the manifest, reviewed Markdown and Context.sqlite together when distributing it. Search by component name only when needed. Verify integration on the actual host. Treat production imports as read-only. Offer [Agent Kit Handover](../../Skills/agent-kit-handover/SKILL.md) to propose a reusable change with a concrete host example. A deliberate independent legacy fork needs separate ownership. See [delivery checks](../../Core/Ownership.md#submission).
