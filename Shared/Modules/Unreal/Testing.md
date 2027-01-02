@@ -8,6 +8,21 @@ Before repeating a new or materially changed visual or interaction pattern, insp
 
 The solo developer or designated lead records the revision, path, expected and observed results and a short evidence reference. Recheck affected moments after material changes and on the exact candidate. Reuse matching Agent QA evidence when available. With DT Core, use existing scene transition events to locate the moments and inspect the rendered result. Equivalent project checks work without either plugin. Keep iteration focused. No extra suite, recording, foreground session or approval is required per checkpoint. The owner retains creative acceptance.
 
+## Use the existing project
+
+Build, edit and test in place in the authoritative project. Use the existing source control workspace and incremental products. Do not duplicate a project, create another worktree or extract another editable project for convenience. Start with existing automation and the smallest relevant check. A package, evidence directory or isolated user profile is separate from an editable development project.
+
+- **Present is the default.** If completely blocked, explain the blocker, why the current project cannot answer it, the smallest proposed fixture, location, likely disk use and cleanup plan. Ask for explicit permission before creating any separate test project, including a blank host, clone, copy or worktree. Wait for the answer. Continue unrelated work. A build or testing request alone does not grant this permission.
+- **Away for this run.** If genuinely blocked, the agent may create the smallest necessary isolated fixture within the authorised task. Prefer a tiny empty host. Avoid duplicating the working project. Confirm available space, record ownership, keep evidence separate and verify cleanup of disposable scratch. Follow [test storage](../../Core/TestFiles.md) for retained builds. Stop unattended interaction on human return. Never infer Away from inactivity.
+
+A required clean-workstation check remains a separate release gate. Record it as pending until authorised and completed. Never create a second development tree to claim that proof.
+
+## Find the QA record
+
+Start with [project QA](../../../Documentation/QA/README.md). Follow the acceptance criteria to the exact test command and latest review. Keep QA/Paths.json, Tests/ and Saved/AgentQA/ in their existing locations. Agent QA can run independently of the Kit.
+
+On upgrade, first inventory any existing QA/Acceptance.md and QA/Lead-review.md, their revisions, links, owners and permissions. Preserve reviewer-only access. Use a versioned move in the owning project after checking destination access. Preserve history, update incoming and outgoing links, check the new route and leave one authoritative copy. Never copy private material into a broader search or source control scope. If access differs, keep the restricted original where it is and record only a permitted summary or pointer. Keep ADRs in the decision index. The installer seeds missing guidance and reports legacy locations. It never moves authored records automatically.
+
 ## Build from a clean workstation
 
 Keep required project and third-party plugins under the project's `Plugins/` directory. Include descriptors, source, content, config, third-party libraries and required prebuilt files in the submitted project, subject to distribution rights. Record essential files such as plugin descriptors in `Agent Kit/RequiredFiles.json`. Verify which enabled plugins come with the specified engine version. Flag any additional dependency that resolves only through a personal engine installation, absolute path or local junction.

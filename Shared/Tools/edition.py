@@ -84,6 +84,9 @@ def instructions(c, level):
                        "(Modules/Unreal/Testing.md and Modules/Unreal/Suites.md)")
         actions.append("- 3D artwork: assess at import and setup. Run kit.py artwork audit once before candidate "
                        "sign-off and batch exceptions for human review. (Modules/Unreal/Artwork.md)")
+        actions.append("- Work in place. In Present ask for explicit permission before a separate test project. "
+                       "In Away use a minimal fixture only if blocked. Start at Documentation/QA/README.md. "
+                       "(Modules/Unreal/Testing.md)")
         actions.append("- Prefer offscreen deterministic replay. Separate foreground QA and human touchscreen "
                        "checks. (Modules/Unreal/Testing.md#unattended-replay)")
         actions.append("- Win64 packaging or packaged QA only: preview kit.py publish build before scripting. "
@@ -330,6 +333,10 @@ def prepare(src, root, project_root, c, a, previous, *, cmd, kind, rerun, fresh,
         def plan_files(self, kit, entry_files, controls, propose):
             from deploy import safe
             from skills import discovery
+            from selection import qa_home
+
+            if enabled:
+                qa_home(src, project_root, kit, propose, fresh)
 
             if external or a.skills:
                 for rel, (data, expected) in discovery(

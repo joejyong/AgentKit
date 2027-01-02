@@ -5,6 +5,8 @@ description: Brief Project, Start Project, Update Project or Refactor Project fo
 
 # Unreal Dev
 
+Start project QA at [the QA index](../../../Documentation/QA/README.md). Work in place. In Present, ask for explicit permission before creating a separate test project. Follow [the workspace rule](../../Modules/Unreal/Testing.md#use-the-existing-project) for blocked work, Away runs and cleanup.
+
 For 3D work, apply [Artwork](../../Modules/Unreal/Artwork.md) as assets arrive. Run `kit.py artwork audit` after layout and before sign-off. Bring the user one batch of exceptions.
 
 Declare visitor and reviewer inputs separately. Build runnable paths and visual checkpoints alongside each feature. Run the selected stage and hand over the same definitions and evidence. Follow [QA suites](../../Modules/Unreal/Suites.md). Agent QA is optional. Use existing project tools or documented manual paths when it is absent.
