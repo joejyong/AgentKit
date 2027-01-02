@@ -17,7 +17,7 @@ def main():
     parser.add_argument(
         "command",
         choices=["init", "install", "setup", "update", "configure", "rules", "check", "search",
-                 "feed", "doctor", "version", *(support.COMMANDS if support else ())],
+                 "feed", "doctor", "version", "context", "handover", *(support.COMMANDS if support else ())],
     )
     if len(sys.argv) < 2:
         parser.print_help()
@@ -60,6 +60,15 @@ def main():
 
         return check(kit, c, args)
     verify_start(HERE, c)
+    if cmd in ("context", "handover", "search"):
+        sys.path.insert(0, str(HERE / "Installer"))
+        sys.path.insert(0, str(HERE / "Validation"))
+    if cmd == "context":
+        from contexts import run
+        return run(kit, c, args)
+    if cmd == "handover":
+        from transfer import run
+        return run(kit, args)
     if cmd == "search":
         if c["rules"]["search"] == "off":
             raise ValueError("Search is off. Use the documentation indexes.")

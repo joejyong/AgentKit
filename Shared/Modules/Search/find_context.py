@@ -10,7 +10,7 @@ from policy import root_for
 from search_index import lookup
 
 
-def find(base, query, archive=False, roots=()):
+def find(base, query, archive=False, roots=(), component=None):
     q = query.strip().casefold()
     words = set(re.findall(r"[\w+#]+", q)) - {
         "a",
@@ -57,19 +57,35 @@ def find(base, query, archive=False, roots=()):
                 }
         return sorted(best.values(), key=lambda x: (-x["score"], x["path"]))
 
+    if component is not None:
+        from contexts import lookup as direct
+        return direct(component, exact[0] if exact else None, words, score)
     return lookup(base, roots, archive, exact[0] if exact else None, words, score)
 
 
 def run(kit, args, *, hint_for=None):
     p = argparse.ArgumentParser(description="Find the most useful heading in each permitted note.")
     p.add_argument("query")
+    p.add_argument("--component", help="Search only the named registered component")
     p.add_argument("--archive", action="store_true")
     p.add_argument("--limit", type=int, default=3, choices=range(1, 21))
     p.add_argument("--json", action="store_true")
     a = p.parse_args(args)
     root = root_for(kit)
-    roots = decision_roots(kit, root)
-    matches = find(kit / "Documentation", a.query, a.archive, roots)
+    scope = None
+    base = kit / "Documentation"
+    if a.component:
+        from contexts import scopes
+        scope = scopes(kit).get(a.component.casefold())
+        if scope is None or a.archive:
+            raise ValueError("Choose a registered component without --archive.")
+        base = scope.base
+        hint_for = None
+    elif not a.archive and (kit/"Ownership.json").is_file() and (kit/"Context.sqlite").is_file():
+        from contexts import scopes
+        scope = scopes(kit)["project"]
+    roots = [] if scope else decision_roots(kit, root)
+    matches = find(base, a.query, a.archive, roots, component=scope)
     if ID.fullmatch(a.query.strip()) and len(matches) > 1:
         raise ValueError("Duplicate decision ID: " + ", ".join(row["path"] for row in matches))
     rows = matches[:a.limit]
@@ -81,7 +97,7 @@ def run(kit, args, *, hint_for=None):
     if a.json:
         print(json.dumps(rows, indent=2))
     else:
-        print("Searched:", ", ".join(str(folder.relative_to(root)) for folder in [kit / "Documentation", *roots]))
+        print("Searched:", ", ".join(str(folder.relative_to(root)) for folder in [base, *roots]))
         for r in rows:
             print("{path}:{line} | {heading} | {section} (document: {document})".format(**r))
             if r.get("example"):

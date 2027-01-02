@@ -55,7 +55,7 @@ def check_pending(kit, root, paths, edges, flag):
             flag(f"Required file missing from depot or pending elsewhere: {name}")
 
 
-def check_copy(kit, destination, check):
+def check_copy(kit, destination, check, *, changed=None):
     root = root_for(kit)
     copy = destination.resolve(strict=True)
     if not copy.is_dir() or copy.is_relative_to(root) or root.is_relative_to(copy):
@@ -72,7 +72,11 @@ def check_copy(kit, destination, check):
     if root_for(target) != copy:
         raise ValueError("Expected an installed project in the delivery copy.")
     print("Checking the delivery copy with the current Kit validator.")
-    return check(target, load(target / "Project.json"), [])
+    for name in ("Ownership.json", "Components.json"):
+        if (kit/name).is_file() and not safe(target,name).is_file():
+            print("ERROR Missing from copy: Agent Kit/"+name)
+            return 1
+    return check(target, load(target / "Project.json"), [], delivery=True, changed=changed)
 
 
 def check_staged(kit, check):
@@ -84,4 +88,5 @@ def check_staged(kit, check):
         # Export the index alone. Never stage untracked files or execute the exported Kit.
         subprocess.run(["git", "checkout-index", "--all", "--prefix=" + destination.as_posix() + "/"],
                        cwd=root, check=True)
-        return check_copy(kit, destination, check)
+        from delivery_context import staged
+        return check_copy(kit, destination, check, changed=staged(root))

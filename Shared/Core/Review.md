@@ -12,6 +12,10 @@ Preserve the original failure. The agent can diagnose the test and propose a cor
 
 Review the test diff separately from the implementation. Verify the recorded approval covers the actual correction. Rerun the corrected test on a known bad case and a known good case where possible. Report both outcomes. No agent can approve its own change to an expectation.
 
+## Confirm ownership before submission
+
+For a confirmed project, [prepare and verify the candidate](Ownership.md#submission) before every authorised commit or submit. Recommend consolidating missing decisions and evidence in their owning project. Show proposed changes and obtain authority for transfers. Preserve unrelated work and read-only imports.
+
 ## Reproduce the project on another workstation
 
 Every project must carry its own build inputs, source, assets, configuration, project plugins, dependency manifests and required evidence. Use project-relative paths. Include these files in source control whenever present. Without source control, include them in the delivered directory. Document the supported base toolchain and versions, credentials provisioning and any service prerequisites. Keep secrets, local settings and generated caches out of the delivery.

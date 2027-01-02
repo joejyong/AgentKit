@@ -16,6 +16,10 @@ For existing app decisions, list approved project-relative folders in `Agent Kit
 
 Register dedicated decision folders only. The same directories participate in search, link and heading checks, decision validation and the open list. Follow the [decision format](../../Core/Decisions.md) and link each record from the Kit topic index. Resolve duplicate IDs before relying on one. A linked file outside these folders can exist without being indexed. Keep private files outside all searchable folders.
 
+## Portable search
+
+Use [component lookup](../../Core/Ownership.md#portable-components) for a single named component. Each confirmed owner can generate a portable Context.sqlite with the approved records. The local cache below remains disposable. A project with no portable database continues to use its local index.
+
 ## Local SQLite index
 
 Markdown holds the reviewed records. Edit those files directly. Search refreshes `Agent Kit/.cache/search.sqlite3` on demand. Keep this disposable folder out of Git, Perforce and delivery packages. A project can rebuild it from the permitted Markdown alone. With all searches stopped, removing the generated database forces a fresh build after a restore that preserved timestamps and sizes.
