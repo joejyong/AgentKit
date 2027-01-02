@@ -44,7 +44,7 @@ def plan(src, kit, root, args, controls, propose):
         raise ValueError("Ownership differs. Review a deliberate project migration separately.")
     if not old and not requested and args.confirm:
         import sys
-        if sys.stdin.isatty():
+        if sys.stdin.isatty() and sys.stdout.isatty():
             print(f"Confirm this project root: {root}")
             print("shared = team, local = permanent, research = temporary, coordination = across projects")
             args.purpose = input("Project purpose (blank cancels): ").strip()
