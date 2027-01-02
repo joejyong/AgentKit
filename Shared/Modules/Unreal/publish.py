@@ -58,8 +58,13 @@ def verified(folder, name):
         raise ValueError(f"Unmanaged package at {folder}. Preserve it separately before use.")
     record = unpack(raw, folder/MANIFEST)
     build_id(record["id"])
-    if record["project"] != name or inventory(folder) != record["files"]:
-        raise ValueError(f"Package integrity check failed: {folder}")
+    actual = inventory(folder)
+    if record["project"] != name or actual != record["files"]:
+        extras = sorted(actual.keys() - record["files"].keys())
+        changed = sorted(k for k, v in record["files"].items() if actual.get(k) != v)
+        raise ValueError(f"Package integrity check failed: {folder}. Unmanaged files: {extras}. "
+                         f"Changed or missing: {changed}. Stop the game, preserve extra files with "
+                         "their paths and hashes outside Publish, then recheck against the original manifest.")
     binary(folder, name, record["configuration"])
     return record
 
@@ -70,7 +75,7 @@ def ensure_idle(folder, name):
     guard.idle(folder, guard.snapshot(False), names)
 
 
-def install(pub, name, opt):
+def install(pub, name, opt, *, before_swap=None):
     compare = opt.action == "compare"
     key = build_id(opt.id)
     history = local(pub/"History")
@@ -114,6 +119,8 @@ def install(pub, name, opt):
                 stream.write(encode(record))
         if verified(pending, name) != record:
             raise ValueError("Package changed during copy.")
+        if before_swap:
+            before_swap(record)
         if old:
             if verified(target, name) != old:
                 raise ValueError("Slot changed during copy.")
@@ -124,14 +131,23 @@ def install(pub, name, opt):
                 previous = Path(temp)/"Previous"
             else:
                 previous = local(history/old["id"]/"Windows")
+                ensure_idle(target, name)
                 previous.parent.mkdir(parents=True, exist_ok=False)
-            ensure_idle(target, name)
-            target.rename(previous)
+            try:
+                if compare:
+                    ensure_idle(target, name)
+                target.rename(previous)
+            except BaseException:
+                if not compare:
+                    previous.parent.rmdir()  # Only this attempt's new, still empty directory.
+                raise
         try:
             pending.rename(target)
         except BaseException:
             if old and not target.exists():
                 previous.rename(target)
+                if not compare:
+                    previous.parent.rmdir()
             raise
     print("Installed", target / MANIFEST)
 
@@ -229,6 +245,11 @@ def plans(pub, name, opt):
         guard.blocked("select different builds for comparison")
     if opt.action == "launch":
         desktop_plan(result, opt)
+        if size := getattr(opt, "resolution", None):
+            for item in result:
+                if any(a.lower().startswith(("-resx=", "-resy=")) for a in item["args"]):
+                    raise ValueError("Use either --resolution or raw resolution flags.")
+                item["requestedViewport"] = "%dx%d" % size
     return result
 
 
@@ -295,8 +316,9 @@ def launch(pub, name, opt):
                 check_desktop(stamp, deadline)
             work = Path(item["log"]).parent
             Path(item["userDir"]).mkdir(parents=True, exist_ok=False)
+            width, height = getattr(opt, "resolution", None) or (960, 540)
             command = [item["exe"], "-UserDir=" + item["userDir"], "-abslog=" + item["log"],
-                       "-windowed", "-ResX=960", "-ResY=540", "-NoSplash", *item["args"]]
+                       "-windowed", f"-ResX={width}", f"-ResY={height}", "-NoSplash", *item["args"]]
             proc = subprocess.Popen(command, cwd=Path(item["exe"]).parent, creationflags=subprocess.CREATE_NO_WINDOW)
             processes.append(proc)
             item["pid"] = proc.pid
@@ -327,9 +349,12 @@ def launch(pub, name, opt):
     return processes
 
 
-def run(root, project, args, *, owned=None):
+def run(root, project, args, *, owned=None, provider="none"):
     cli = argparse.ArgumentParser(prog="kit.py publish", description=__doc__)
     actions = cli.add_subparsers(dest="action", required=True)
+    import package_build
+    package_build.arguments(actions.add_parser("build", allow_abbrev=False,
+                            help="Preview or build and promote a native Win64 candidate"), CONFIGS)
     for name in ("profile", "restore", "promote", "compare", "preflight", "launch"):
         sub = actions.add_parser(name, allow_abbrev=False)
         mode = sub.add_mutually_exclusive_group()
@@ -356,6 +381,8 @@ def run(root, project, args, *, owned=None):
             for key in ("--require", "--compare-require", "--arg", "--compare-arg"):
                 sub.add_argument(key, action="append", default=[])
             if name == "launch":
+                from qa import resolution
+                sub.add_argument("--resolution", type=resolution, metavar="WIDTHxHEIGHT")
                 sub.add_argument("--wait", type=int, choices=range(1, 121), default=5, metavar="SECONDS")
                 sub.add_argument("--test", action="store_true", help="Run an automated test offscreen")
                 sub.add_argument("--desktop", choices=("present", "away"),
@@ -367,6 +394,8 @@ def run(root, project, args, *, owned=None):
             else:
                 sub.add_argument("--pid", type=int)
     opt = cli.parse_args(args)
+    if opt.action == "build":
+        return package_build.run(root, project, opt, provider)
     if opt.action == "launch" and opt.foreground and opt.timeout is not None and opt.timeout <= opt.wait:
         cli.error("foreground --timeout must exceed the startup --wait")
     descriptor = unpack(read(project), project)

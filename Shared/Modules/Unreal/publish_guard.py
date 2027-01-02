@@ -20,6 +20,10 @@ $ErrorActionPreference = 'Stop'
 $state = @{
   processes = @(Get-CimInstance Win32_Process | ForEach-Object {
     $proc = @{ pid=[int]$_.ProcessId; exe=$_.ExecutablePath; name=$_.Name }
+    if ($_.Name -match '^(dotnet|cmd|UnrealBuildTool|AutomationTool)\.exe$' -and
+        $_.CommandLine -match '(?:^|[\\/\s"])(?:UnrealBuildTool|AutomationTool|RunUAT|BuildCookRun)(?:\.dll|\.bat|\.exe|[\s"]|$)') {
+      $proc.engineBuild = $true
+    }
     if ($_.CommandLine -match '(?:^|[\s"])-abslog="?([^"]+?\\Publish\\Runs\\[^"\\]+\\(?:current|compare)\\Game\.log)(?:["\s]|$)') {
       $proc.log = $Matches[1]
     }

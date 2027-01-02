@@ -21,6 +21,8 @@ A selected suite never grants permission to install tools, change a test expecta
 
 ## Choose the runner
 
+For a review launch, add `--resolution 1920x1080` to the same `qa` preview and apply commands. The default is 1280×720. Omit this option with an existing PID. The Kit requests the viewport and leaves capture settings to the pinned provider. Inspect `kitReview` in the JSON result for the request, observed viewport, reported recording sizes and any mismatch. A missing observation stays unknown. Check the linked report and decoded film before accepting visual evidence. A functional pass alone cannot establish the recording size.
+
 Agent QA is optional. Check the selected project and target with the [Capabilities Index](Capabilities.md) and check live discovery separately. No plugin is fetched or installed by a QA run. If it is absent, disabled, incompatible or unbound, use the existing project runner. Where none exists, hand over exact manual steps with the same expected results and untested gaps. Do not fake a pass or broaden the scope to compensate.
 
 For a trusted installation of Agent QA 1.1.0, use its own AgentContext guides and the project-owned QA/Paths.json. This is an executable binding to registered native profiles. The optional [structural path plan](Paths.md) remains a separate offline check. Use the provider's reviewed AgentContext/Install.json explicitly with setup for a new host. Review the source and helper pins before applying. The plugin is maintained separately from the Kit.

@@ -2,6 +2,8 @@
 import argparse
 import contextlib
 import io
+import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -16,6 +18,47 @@ TOOLS = {"Tools/agentqa.py", "Tools/qa_suite.py", "Tools/encode.py", "Tools/sche
 FLAGS = ["-AgentQA", "-RenderOffscreen", "-nosound", "-unattended", "-nop4", "-NoHMD",
          "-NoLiveCoding", "-NoPipInstall", "-NoRestoreOpenAssetTabs", "-NoAutoReimport",
          "-NoThrottle", "-nosplash", "-NoJourneyPipelineApi", "-ngxdisable", "-slno"]
+
+
+def resolution(text):
+    if not re.fullmatch(r"[1-9][0-9]{1,3}x[1-9][0-9]{1,3}", text):
+        raise ValueError("Use WIDTHxHEIGHT, for example 1920x1080.")
+    dimensions = tuple(map(int, text.split("x")))
+    if not all(64 <= n <= 8192 for n in dimensions):
+        raise ValueError("Use viewport dimensions from 64 through 8192.")
+    return dimensions
+
+
+def dimensions(requested, result):
+    wanted = "%dx%d" % requested if requested else None
+    actual = re.fullmatch(r"X=(\d+) Y=(\d+)", str(result.get("identity", {}).get("size", "")))
+    viewport = f"{actual[1]}x{actual[2]}" if actual else None
+    films = [p["recording"] for p in result.get("paths", []) if p.get("recording")]
+    sizes = sorted({f"{f['width']}x{f['height']}" for f in films if f.get("width") and f.get("height")})
+    mismatch = len({s for s in (wanted, viewport, *sizes) if s}) > 1
+    return dict(requested=wanted, viewport=viewport, recordings=sizes, mismatch=mismatch,
+                unknownRecordings=sum(not (f.get("width") and f.get("height")) for f in films))
+
+
+def review_result(root, pid, requested, raw):
+    result = json.loads(raw)
+    if result.get("pid") not in (None, pid):
+        raise ValueError("Agent QA returned a result from a different process.")
+    proof = result
+    if result.get("report"):
+        report = local(Path(result["report"]))
+        if (report.name != "report.json" or not report.is_relative_to(root/"Saved/AgentQA")
+                or report.stat().st_size > 64*1024**2):
+            raise ValueError("Review the unexpected Agent QA report location or size.")
+        proof = unpack(read(report), report)
+        if (proof.get("pid") != pid or proof.get("identity") != result.get("identity")
+                or proof.get("id") != result.get("id")):
+            raise ValueError("Agent QA report identity differs from this run.")
+    review = dimensions(requested, proof)
+    result["kitReview"] = review
+    print(json.dumps(result))
+    if review["mismatch"] or not review["viewport"]:
+        print("Check viewport and recording evidence: " + json.dumps(review), file=sys.stderr)
 
 
 def provider(root, project):
@@ -63,7 +106,13 @@ def run(root, project, args):
     cli.add_argument("--handover", type=Path, help="developer report to match before independent replay")
     cli.add_argument("--capture", action=argparse.BooleanOptionalAction)
     cli.add_argument("--apply", action="store_true", help="run the reviewed plugin adapter and selected suite")
+    cli.add_argument("--resolution", type=resolution, metavar="WIDTHxHEIGHT",
+                     help="requested launch viewport only (default 1280x720)")
     opt = cli.parse_args(args)
+    if opt.resolution and opt.pid is not None:
+        raise ValueError("Cannot request a launch viewport for an existing --pid.")
+    requested = (opt.resolution or (1280, 720)) if opt.pid is None else None
+    size = "%dx%d" % requested if requested else "existing process"
     adapter = provider(root, project)
     plan = local(root / "QA/Paths.json")
     if not adapter or not plan.is_file():
@@ -75,7 +124,7 @@ def run(root, project, args):
     if opt.handover and opt.role != "qa":
         raise ValueError("Use --role qa to match a handover.")
     if not opt.apply:
-        print(f"Preview only. {project.stem} {opt.mode} {opt.suite} ({opt.role}) | {plan} | {adapter}")
+        print(f"Preview only. {project.stem} {opt.mode} {opt.suite} ({opt.role}) | {plan} | {adapter} | viewport: {size}")
         return 0
     options = ["--suite", opt.suite, "--role", opt.role]
     if opt.focus:
@@ -88,8 +137,15 @@ def run(root, project, args):
         command = [sys.executable, "-I", "-B", str(adapter), str(pid), project.stem, opt.mode, *options]
         if check:
             command.append("--check")
-        return subprocess.run(command, cwd=root, timeout=60 if check else 3700,
-                              stdout=subprocess.PIPE if check else None, check=False).returncode
+        if provider(root, project) != adapter:
+            raise ValueError("Agent QA provider changed before invocation.")
+        result = subprocess.run(command, cwd=root, timeout=60 if check else 3700,
+                                stdout=subprocess.PIPE, check=False)
+        if not check and result.stdout:
+            review_result(root, pid, requested, result.stdout)
+        elif not check and result.returncode == 0:
+            raise ValueError("Missing Agent QA result.")
+        return result.returncode
     if invoke(0, True):
         raise ValueError("Check the selected suite and provider before launching.")
     if opt.pid is not None:
@@ -104,16 +160,18 @@ def run(root, project, args):
             active = local(root / "Publish/Windows/Build.json")
             if not active.is_file() or unpack(read(active), active).get("configuration") != "Development":
                 raise ValueError("Select the approved Development build in Publish/Windows.")
-            flags = FLAGS + ["-ExecCmds=r.SetRes 1280x720w"]
+            flags = FLAGS + ["-ForceRes", f"-ExecCmds=r.SetRes {size}w"]
             # Reuse the same package verification, offscreen launcher and listener checks.
             with contextlib.redirect_stdout(io.StringIO()):
-                publish.run(root, project, ["launch", "--test", "--apply", *("--arg=" + f for f in flags)], owned=owned)
+                publish.run(root, project, ["launch", "--test", "--resolution", size, "--apply",
+                                            *("--arg=" + f for f in flags)], owned=owned)
         else:
             exe = engine_root(opt.engine) / "Binaries/Win64/UnrealEditor.exe"
             work = local(root / "Saved/AgentQA")
             work.mkdir(parents=True, exist_ok=True)
             log = work / ("editor-" + uuid.uuid4().hex + ".log")
-            editor = subprocess.Popen([exe, project, *FLAGS, "-windowed", "-ResX=1280", "-ResY=720",
+            editor = subprocess.Popen([exe, project, *FLAGS, "-windowed", "-ForceRes",
+                                       f"-ResX={requested[0]}", f"-ResY={requested[1]}",
                                        "-abslog=" + str(log)], cwd=root, creationflags=subprocess.CREATE_NO_WINDOW)
             owned.append(editor)
         session = active_session(owned[0])

@@ -2,6 +2,12 @@
 
 Apply [Red-Green-Refactor](../../Core/Testing.md) to deterministic behaviour. Use the project's existing runner, Automation filters and [paths](Paths.md). Choose a check that can observe the promised result.
 
+## Visual review before reuse
+
+Before repeating a new or materially changed visual or interaction pattern, inspect one working path in the running app against the approved design at the intended viewport. Include an awkward case where relevant. Check the first interaction, a meaningful frame in motion, the settled view and cancellation or return as applicable. A passing endpoint alone cannot establish visual quality. Correct defects and recheck before reuse. If proof is missing, record the gap, hold that pattern and continue unrelated work.
+
+The solo developer or designated lead records the revision, path, expected and observed results and a short evidence reference. Recheck affected moments after material changes and on the exact candidate. Reuse matching Agent QA evidence when available. With DT Core, use existing scene transition events to locate the moments and inspect the rendered result. Equivalent project checks work without either plugin. Keep iteration focused. No extra suite, recording, foreground session or approval is required per checkpoint. The owner retains creative acceptance.
+
 ## Build from a clean workstation
 
 Keep required project and third-party plugins under the project's `Plugins/` directory. Include descriptors, source, content, config, third-party libraries and required prebuilt files in the submitted project, subject to distribution rights. Record essential files such as plugin descriptors in `Agent Kit/RequiredFiles.json`. Verify which enabled plugins come with the specified engine version. Flag any additional dependency that resolves only through a personal engine installation, absolute path or local junction.

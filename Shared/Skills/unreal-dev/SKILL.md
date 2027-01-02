@@ -31,6 +31,10 @@ A question calls for an answer. A brief or impact review produces a proposal. An
 
 Before implementation, follow [Red-Green-Refactor](../../Core/Testing.md) and [Unreal testing](../../Modules/Unreal/Testing.md). Show a focused failing case for new behaviour, reproduce a bug before fixing it and establish a passing baseline before refactoring. Get user approval before changing any test or its criteria.
 
+Before repeating a visual or interaction pattern, follow [visual review before reuse](../../Modules/Unreal/Testing.md#visual-review-before-reuse).
+
+For an authorised Win64 package, preview [`kit.py publish build`](../../Modules/Unreal/Publish.md#build-in-place) before writing a local script. Use the selected project in place, review the plan and verify the resulting receipt. Keep clean-workstation validation separate.
+
 For automated checks use [unattended replay](../../Modules/Unreal/Testing.md#unattended-replay) offscreen first. Respect the assigned desktop mode and leave physical touch to a human.
 
 ## Start Project

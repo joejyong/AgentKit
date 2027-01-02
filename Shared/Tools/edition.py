@@ -86,7 +86,8 @@ def instructions(c, level):
                        "sign-off and batch exceptions for human review. (Modules/Unreal/Artwork.md)")
         actions.append("- Prefer offscreen deterministic replay. Separate foreground QA and human touchscreen "
                        "checks. (Modules/Unreal/Testing.md#unattended-replay)")
-        actions.append("- Win64 packaging or packaged QA only: use Publish/Windows, keep comparisons in "
+        actions.append("- Win64 packaging or packaged QA only: preview kit.py publish build before scripting. "
+                       "Use Publish/Windows, keep comparisons in "
                        "Publish/Compare/Windows and preflight listeners. (Modules/Unreal/Publish.md)")
     return actions
 
@@ -100,7 +101,8 @@ def verify(shared, c):
                      "Modules/Unreal/artwork.py", "Modules/Unreal/artwork_registry.py",
                      "Modules/Unreal/Testing.md", "Modules/Unreal/Publish.md",
                      "Modules/Unreal/publish.py", "Modules/Unreal/package_profile.py",
-                     "Modules/Unreal/publish_guard.py",
+                     "Modules/Unreal/publish_guard.py", "Modules/Unreal/package_build.py",
+                     "Modules/Unreal/package_inputs.py", "Modules/Unreal/package_process.py",
                      "Skills/unreal-dev/SKILL.md", "Skills/unreal-qa/SKILL.md"):
             if not (shared / path).is_file():
                 raise ValueError(f"Missing {path}. Update from the full distribution.")
@@ -277,6 +279,8 @@ def dispatch(shared, cmd, args):
 
         if not (project := matched_project(root, c)):
             raise ValueError("No selected .uproject in this folder.")
+        if cmd == "publish":
+            return run(root, project, args, provider=c["sourceControl"])
         return run(root, project, args)
 
     raise ValueError("Unknown command.")
