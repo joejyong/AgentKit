@@ -11,7 +11,7 @@
     "decisions": "required",
     "handoff": "required",
     "search": "recommended",
-    "writing": "recommended",
+    "writing": "off",
     "specifications": "recommended",
     "obsidian": "recommended",
     "unreal": "required",
