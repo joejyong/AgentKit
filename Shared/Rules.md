@@ -8,7 +8,7 @@ Each key under `rules` has one of three values. Required applies whenever trigge
 | decisions | For system questions or changes, [consult and index decisions](Core/Decisions.md). |
 | handoff | Plan [test storage and cleanup](Core/TestFiles.md). At a phase boundary, material pause or completion, [update State and the current row](Core/Work.md#phase-boundaries) and offer choices for remaining test builds. |
 | review | Before publishing, [check decisions, scope, evidence and files](Core/Review.md). |
-| writing | Use the writing guide for replies and documents. |
+| writing | Optional writing guide for replies and documents. Off in new profiles. Keep personal style preferences in user instructions. |
 | search | When navigation fails, search permitted notes for the relevant object. |
 | specifications | When using a spec, separate baseline, current state, decisions and evidence. |
 | obsidian | Maintain the optional documentation views. |
