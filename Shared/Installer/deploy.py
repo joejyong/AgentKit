@@ -106,6 +106,9 @@ def parser_for(cmd):
         p.add_argument("--prefix")
     p.add_argument("--entry", action="store_true", help="Append the root AGENTS.md pointer if missing")
     p.add_argument("--details", action="store_true", help="List each managed Kit path in the preview")
+    from ownership import PURPOSES
+    p.add_argument("--purpose", choices=PURPOSES, help="Confirm root purpose once with --project-id")
+    p.add_argument("--project-id", help="Stable project identity independent of checkout location")
     if support:
         support.add_arguments(p, cmd)
     action = p.add_mutually_exclusive_group()
@@ -268,6 +271,9 @@ def deploy(src, cmd, args, *, inspect_root=None):
         if not path.exists():
             propose(path, data)
 
+    if kind != "source":
+        from ownership import plan as ownership_plan
+        ownership_plan(src, kit, root, a, controls, propose)
     if a.entry:
         propose(agents, entry(src, controls[agents] or b""))
     if original is not None and blob(c) != original:

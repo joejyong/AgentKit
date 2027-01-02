@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Kit Handover"
+  short_description: "Transfer decisions and proposals between project owners"
+  default_prompt: "Use $agent-kit-handover to prepare a reviewed transfer between these projects."

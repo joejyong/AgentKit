@@ -22,6 +22,10 @@ At the start of a new work session in a consumer project, check once if 24 hours
 4. When a newer compatible revision is available, explain what changed and ask whether to update. Respect a decline for that revision and any agreed reminder date. Route managed imports to the stream owner. Record unavailable checks or uncertain ancestry without claiming a successful sync. Keep credentials and personal paths out of the record.
 5. Apply only an approved revision using the [installation workflow](Skills/install-agent-kit/SKILL.md). Verify the installed version, rules and project check before changing the last successful sync. A preview, a failed update or an owner's approval alone leaves that record intact.
 
+## Ownership across projects
+
+Follow [project ownership](Core/Ownership.md). Confirm the owning folder and purpose once at installation. Work silently in a known root and ask only for genuinely ambiguous destinations. Search maintained components separately. Keep read-only imports intact. Offer [Agent Kit Handover](Skills/agent-kit-handover/SKILL.md) when a proposal or decision should travel upstream. Before an authorised submission, prepare the exact candidate indexes and check their freshness.
+
 ## Before implementation
 
 Follow the required [testing standard](Core/Testing.md). Run a failing test before adding deterministic behaviour, reproduce a bug before fixing it and establish a passing baseline before a refactor. Keep evidence in the task. Get the user's approval before changing a test or what it accepts. The user approves creative work and the complete experience.

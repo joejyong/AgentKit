@@ -28,6 +28,10 @@ The first run uses the minimal profile unless you choose `--profile git`, `--pro
 
 From the destination, run `python -B "Agent Kit/Shared/kit.py" rules` and `python -B "Agent Kit/Shared/kit.py" check`. The [operator guide](Shared/README.md) covers imports, updates, provider settings and local overrides.
 
+## Portable project ownership
+
+Confirm the canonical root and [project purpose](Shared/Core/Ownership.md) with the owner. For a confirmed team installation add `--purpose shared --project-id Example` to both setup commands. Search portable component knowledge independently, prepare reviewed transfers with Agent Kit Handover, and verify the candidate indexes before submission.
+
 ## Verify a change
 
 Follow [the testing standard](Shared/Core/Testing.md) from the start. For deterministic behaviour, show a focused failure before implementation and a pass with the same test afterwards. Reproduce defects before fixing them. For a refactor, establish a passing baseline first. Keep test corrections subject to user approval.
