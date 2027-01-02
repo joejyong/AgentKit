@@ -57,8 +57,13 @@ def folder_for(root, rel):
 
 def manifest(folder):
     data = load_file(safe(folder, MANIFEST))
-    if not isinstance(data,dict) or set(data) != {"schema","name","owner"} or data["schema"] != 1:
+    if not isinstance(data,dict) or set(data)-{"related"} != {"schema","name","owner"} or data["schema"] != 1:
         raise ValueError(f"Invalid component manifest: {folder}")
+    peers=data.get("related",[])
+    if not isinstance(peers,list):
+        raise ValueError("Use stable names in related.")
+    for peer in peers:
+        identifier(peer)
     identifier(data["name"])
     identifier(data["owner"])
     if data["name"].casefold() == "project":
@@ -317,6 +322,7 @@ def validate_links(scope,docs):
     from urllib.parse import unquote
     for path,_ in docs.values():
         text = path.read_text(encoding="utf-8-sig")
+        text = re.sub(r"(?ms)^[ \t]*(```|~~~)[^\n]*\n.*?^[ \t]*\1[ \t]*$", "", text)
         for link in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)",text):
             value=unquote(link).partition("#")[0]
             if not value or re.match(r"^https?://",value,re.I):
@@ -327,6 +333,15 @@ def validate_links(scope,docs):
             top=scope.folder.parent
             if top.name=="Docs":
                 top=top.parent
+            if not dest.is_relative_to(top) and (scope.folder/MANIFEST).is_file():
+                # Explicitly named sibling guides are optional reading. Never require a peer database.
+                for peer in manifest(scope.folder).get("related",[]):
+                    if dest.suffix.lower()==".md" and any(dest.is_relative_to(top.parent/peer/loc)
+                                                          for loc in ("AgentContext","Docs/AgentContext")):
+                        break
+                else:
+                    raise ValueError(f"External component input in {path}: {link}")
+                continue
             if not dest.is_relative_to(top) or not dest.exists():
                 raise ValueError(f"Missing or external component input in {path}: {link}")
 
